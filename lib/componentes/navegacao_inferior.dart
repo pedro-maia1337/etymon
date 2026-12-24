@@ -78,6 +78,7 @@ class _Item extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 60),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             spacing: 4,
             children: [
               const SizedBox.shrink(),
