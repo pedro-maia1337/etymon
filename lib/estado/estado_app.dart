@@ -110,19 +110,27 @@ class EstadoApp extends ChangeNotifier {
   bool get notificacaoBloqueada => _notificacaoBloqueada;
 
   Future<void> definirNotificacao(bool ligar) async {
-    if (ligar) {
-      final permitiu = await notificacoes.ligar(acervo);
-      _guardarNotificacao(ligada: permitiu, bloqueada: !permitiu);
-    } else {
+    if (!ligar) _guardarNotificacao(ligada: false, bloqueada: false);
+    try {
+      if (ligar) {
+        final permitiu = await notificacoes.ligar(acervo);
+        _guardarNotificacao(ligada: permitiu, bloqueada: !permitiu);
+      } else {
+        await notificacoes.desligar();
+      }
+    } catch (erro) {
+      // Falhou por outro motivo: a chave fica desligada, sem culpar a permissão.
+      debugPrint('Notificação não alterada: $erro');
       _guardarNotificacao(ligada: false, bloqueada: false);
-      await notificacoes.desligar();
     }
   }
 
   /// Renova os avisos dos próximos dias; ver [Notificacoes.reprogramar].
   Future<void> renovarNotificacoes() async {
     if (!_notificacaoLigada) return;
-    if (!await notificacoes.reprogramar(acervo)) {
+    final permitida = await notificacoes.reprogramar(acervo);
+    // A pessoa pode ter desligado a chave durante a espera.
+    if (!permitida && _notificacaoLigada) {
       _guardarNotificacao(ligada: false, bloqueada: true);
     }
   }

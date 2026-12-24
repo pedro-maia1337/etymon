@@ -7,7 +7,7 @@ abstract interface class Notificacoes {
   Future<void> iniciar({required void Function() aoTocar});
 
   /// Pede a permissão, se preciso, e programa os avisos. Devolve `false` se a
-  /// pessoa ou o sistema não permitir.
+  /// pessoa ou o sistema não permitir, e lança um erro se a programação falhar.
   Future<bool> ligar(Acervo acervo);
 
   /// Refaz os avisos dos próximos dias, sem pedir permissão. Devolve `false`
@@ -19,7 +19,7 @@ abstract interface class Notificacoes {
   Future<void> abrirAjustesDoSistema();
 }
 
-/// Usada nos testes e até a de verdade existir.
+/// Não faz nada. Usada nos testes.
 class SemNotificacoes implements Notificacoes {
   const SemNotificacoes();
 
