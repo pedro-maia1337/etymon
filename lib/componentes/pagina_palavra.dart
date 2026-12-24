@@ -55,7 +55,12 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
     return LayoutBuilder(
       builder: (context, limites) {
         final fixa = limites.maxHeight - base - _alturaAcoes;
-        final inicial = math.min(alturaCampo - _alturaAcoes / 2, fixa);
+        final borda = alturaCampo - _alturaAcoes / 2;
+        // Se a borda do campo passa da dobra, C5 espera por ela, para não
+        // cobrir a palavra.
+        double topo(double rolado) => borda > fixa
+            ? math.max(fixa, borda - rolado)
+            : borda + (fixa - borda) * (rolado / 160).clamp(0.0, 1.0);
         return Stack(
           children: [
             SingleChildScrollView(
@@ -88,11 +93,9 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
             AnimatedBuilder(
               animation: _rolagem,
               builder: (context, child) {
-                final rolado = _rolagem.hasClients ? _rolagem.offset : 0.0;
-                final parte = (rolado / 160).clamp(0.0, 1.0);
                 return Positioned(
                   right: 24,
-                  top: inicial + (fixa - inicial) * parte,
+                  top: topo(_rolagem.hasClients ? _rolagem.offset : 0),
                   child: child!,
                 );
               },
@@ -205,7 +208,11 @@ class _Corpo extends StatelessWidget {
                 _Separados(
                   itens: [
                     for (final r in palavra.relacionadas)
-                      Text(r, style: leitura),
+                      Text(
+                        r,
+                        style: leitura,
+                        textWidthBasis: TextWidthBasis.longestLine,
+                      ),
                   ],
                 ),
               ],
@@ -263,7 +270,7 @@ class _LinkCategoria extends StatelessWidget {
       shape: const RoundedRectangleBorder(),
     ),
     onPressed: () => abrirCategoria(context, categoria),
-    child: Text(categoria.nome),
+    child: Text(categoria.nome, textWidthBasis: TextWidthBasis.longestLine),
   );
 }
 

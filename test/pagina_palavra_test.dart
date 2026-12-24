@@ -134,6 +134,31 @@ void main() {
     });
   }
 
+  for (final escala in [1.0, 2.0]) {
+    testWidgets('C5 nunca cobre os itens 1 a 3 em tela pequena, $escala', (
+      tester,
+    ) async {
+      final p = _palavra(80);
+      await abrirApp(
+        tester,
+        tela: _pagina(p),
+        tamanho: _pequena,
+        escalaTexto: escala,
+      );
+      final posicao = tester
+          .state<ScrollableState>(_na(find.byType(Scrollable)).first)
+          .position;
+      for (var y = 0.0; y < 700; y += 20) {
+        posicao.jumpTo(y);
+        await tester.pump();
+        final classe = tester.getRect(_na(find.text(p.classe)));
+        final acoes = tester.getRect(_acoes);
+        expect(acoes.top, greaterThanOrEqualTo(classe.bottom), reason: '$y');
+      }
+      expect(tester.getRect(_acoes).bottom, 568 - 16);
+    });
+  }
+
   testWidgets('favoritar muda o ícone e o nome, e volta atrás', (tester) async {
     final p = _palavra(29);
     final estado = await abrirApp(tester, tela: _pagina(p));
@@ -218,7 +243,12 @@ void main() {
     );
     expect(
       tester.getSemantics(find.bySemanticsLabel('Compartilhar')),
-      isSemantics(label: 'Compartilhar', isButton: true, hasTapAction: true),
+      isSemantics(
+        label: 'Compartilhar',
+        tooltip: '',
+        isButton: true,
+        hasTapAction: true,
+      ),
     );
     leitor.dispose();
   });
