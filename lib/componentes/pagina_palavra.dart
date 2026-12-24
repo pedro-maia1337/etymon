@@ -50,7 +50,7 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _medirCampo());
-    final alturaCampo = _alturaCampo ?? MediaQuery.paddingOf(context).top + 505;
+    final alturaCampo = _alturaCampo ?? MediaQuery.paddingOf(context).top + 521;
     final base = MediaQuery.paddingOf(context).bottom + 16;
     return LayoutBuilder(
       builder: (context, limites) {
@@ -127,46 +127,81 @@ class _CampoPalavra extends StatelessWidget {
           Caneluras.letra(
             palavra: palavra.palavra,
             sulcos: 55,
-            altura: 274,
-            alturaLetra: 262,
+            altura: 250,
+            alturaLetra: 238,
             cor: cores.pastelNoCampo,
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 16, 24, 40),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  romano(palavra.id),
-                  semanticsLabel: '${palavra.id}',
-                  style: Tipografia.leitura.copyWith(
-                    color: cores.pastelNoCampo,
-                  ),
-                ),
-                Semantics(
-                  header: true,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      palavra.palavra,
-                      maxLines: 1,
-                      style: Tipografia.palavra.copyWith(
-                        color: cores.sobreCampo,
-                      ),
+            padding: const EdgeInsets.fromLTRB(24, 14, 24, 40),
+            child: ConstrainedBox(
+              // O campo tem a mesma altura com palavra curta ou longa.
+              constraints: const BoxConstraints(minHeight: 164),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    romano(palavra.id),
+                    semanticsLabel: '${palavra.id}',
+                    style: Tipografia.leitura.copyWith(
+                      color: cores.pastelNoCampo,
                     ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  palavra.classe,
-                  style: Tipografia.meta.copyWith(color: cores.pastelNoCampo),
-                ),
-              ],
+                  Semantics(
+                    header: true,
+                    child: _PalavraGrande(palavra.palavra),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    palavra.classe,
+                    style: Tipografia.meta.copyWith(color: cores.pastelNoCampo),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Item 2 de C3, em uma linha. Ocupa a largura do texto, até 108 de corpo.
+class _PalavraGrande extends StatelessWidget {
+  const _PalavraGrande(this.palavra);
+
+  final String palavra;
+
+  static const _maior = 108.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final estilo = Tipografia.palavra.copyWith(
+      color: Cores.de(context).sobreCampo,
+    );
+    // Com o texto do sistema ampliado, palavras curtas podem passar de 108.
+    final maior = math.max(
+      _maior,
+      MediaQuery.textScalerOf(context).scale(estilo.fontSize!),
+    );
+    return LayoutBuilder(
+      builder: (context, limites) {
+        final medidor = TextPainter(
+          text: TextSpan(text: palavra, style: estilo),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        final largura = medidor.width;
+        medidor.dispose();
+        final cabe = estilo.fontSize! * (limites.maxWidth - 2) / largura;
+        return Text(
+          palavra,
+          maxLines: 1,
+          softWrap: false,
+          textScaler: TextScaler.noScaling,
+          style: estilo.copyWith(fontSize: math.min(maior, cabe)),
+        );
+      },
     );
   }
 }

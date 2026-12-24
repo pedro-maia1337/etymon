@@ -88,14 +88,21 @@ void main() {
     expect(_na(find.byType(Interponto)), findsOneWidget);
   });
 
-  testWidgets('"serendipidade" cabe em uma linha, sem diminuir', (
+  testWidgets('a palavra ocupa a largura, em uma linha, entre 64 e 108', (
     tester,
   ) async {
-    await abrirApp(tester, tela: _pagina(_palavra(80)));
-    final palavra = tester.getRect(_na(find.text('serendipidade')));
-    expect(palavra.height, 68);
-    expect(palavra.left, 24);
-    expect(palavra.right, lessThanOrEqualTo(366));
+    tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+    for (final p in conteudo.palavras) {
+      await abrirApp(tester, tela: _pagina(p));
+      final texto = _na(find.text(p.palavra)).first;
+      final area = tester.getRect(texto);
+      final corpo = tester.widget<Text>(texto).style!.fontSize!;
+      expect(area.left, 24);
+      expect(area.right, lessThanOrEqualTo(366), reason: p.palavra);
+      expect(corpo, inInclusiveRange(64, 108), reason: p.palavra);
+      if (corpo < 108) expect(area.right, closeTo(364, 1), reason: p.palavra);
+      expect(_campo(tester).bottom, closeTo(568, .5), reason: p.palavra);
+    }
   });
 
   testWidgets('C5 sai da borda do campo e para 16 acima da base', (
@@ -103,9 +110,9 @@ void main() {
   ) async {
     tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
     await abrirApp(tester, tela: _pagina(_palavra(31)));
-    expect(_campo(tester).bottom, 552);
+    expect(_campo(tester).bottom, 568);
     expect(tester.getSize(_acoes).height, 52);
-    expect(tester.getCenter(_acoes).dy, 552);
+    expect(tester.getCenter(_acoes).dy, 568);
     expect(tester.getRect(_acoes).right, 366);
 
     await _irAoFim(tester);

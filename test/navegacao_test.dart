@@ -1,3 +1,4 @@
+import 'package:etymon/componentes/caneluras.dart';
 import 'package:etymon/componentes/navegacao_inferior.dart';
 import 'package:etymon/estado/estado_app.dart';
 import 'package:etymon/telas/hoje_tela.dart';
@@ -91,5 +92,35 @@ void main() {
     await tester.fling(find.byType(PageView), const Offset(250, 0), 1000);
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(find.text('julho')), antes);
+  });
+
+  testWidgets('Hoje mostra a inicial do dia, que muda com a palavra', (
+    tester,
+  ) async {
+    var agora = estreia;
+    final estado = await abrirApp(
+      tester,
+      estado: await criarEstado(relogio: () => agora),
+    );
+    final ficha = find.descendant(
+      of: find.byType(NavegacaoInferior),
+      matching: find.byType(Caneluras),
+    );
+    expect(tester.widget<Caneluras>(ficha).palavra, 'saudade');
+    expect(tester.getSize(ficha), const Size(52, 32));
+    double topo(String nome) => tester
+        .getTopLeft(
+          find.descendant(
+            of: find.byType(NavegacaoInferior),
+            matching: find.text(nome),
+          ),
+        )
+        .dy;
+    expect(topo('Hoje'), topo('Léxico'));
+
+    agora = DateTime(2026, 12, 25);
+    estado.atualizarDia();
+    await tester.pumpAndSettle();
+    expect(tester.widget<Caneluras>(ficha).palavra, 'azeite');
   });
 }

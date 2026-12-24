@@ -37,7 +37,7 @@ class _LexicoTelaState extends State<LexicoTela> {
   /// fixo, ele não deixaria espaço para ela com o teclado aberto.
   bool _altoFixo(BuildContext context) {
     final escala = MediaQuery.textScalerOf(context).scale(16) / 16;
-    return MediaQuery.sizeOf(context).height >= 400 * escala;
+    return MediaQuery.sizeOf(context).height >= 430 * escala;
   }
 
   @override

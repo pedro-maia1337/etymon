@@ -76,7 +76,7 @@ void main() {
     );
     final caneluras = naTela(find.byType(Caneluras));
     expect(tester.widget<Caneluras>(caneluras).figura, 'marcador');
-    expect(tester.getRect(caneluras), const Rect.fromLTWH(0, 140, 390, 264));
+    expect(tester.getRect(caneluras), const Rect.fromLTWH(0, 168, 390, 264));
   });
 
   testWidgets('o toque em uma palavra abre T5', (tester) async {

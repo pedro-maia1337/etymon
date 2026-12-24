@@ -72,7 +72,7 @@ class CampoTitulo extends StatelessWidget {
           if (comVoltar) const BarraVoltar(),
           Padding(
             padding: comVoltar
-                ? const EdgeInsets.fromLTRB(24, 8, 24, 25)
+                ? const EdgeInsets.fromLTRB(24, 8, 24, 29)
                 : const EdgeInsets.fromLTRB(24, 17, 24, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -89,40 +89,50 @@ class CampoTitulo extends StatelessWidget {
 /// Título de tela sobre o campo verde, lido como cabeçalho. Quebra entre
 /// palavras e, com o texto ampliado, diminui para não partir nenhuma.
 class TituloCampo extends StatelessWidget {
-  const TituloCampo(this.texto, {super.key});
+  const TituloCampo(this.texto, {super.key, this.longo = false});
 
   final String texto;
 
+  /// Em tamanho menor, para nomes de várias palavras.
+  final bool longo;
+
   @override
   Widget build(BuildContext context) {
-    final estilo = Tipografia.titulo.copyWith(
-      color: Cores.de(context).sobreCampo,
-    );
-    final escala = MediaQuery.textScalerOf(context);
+    final estilo = (longo ? Tipografia.tituloLongo : Tipografia.titulo)
+        .copyWith(color: Cores.de(context).sobreCampo);
+    // A escala vira tamanho aqui: a do Android amplia menos as letras grandes,
+    // e aplicada depois da redução daria um título largo demais.
+    final escala =
+        MediaQuery.textScalerOf(context).scale(estilo.fontSize!) /
+        estilo.fontSize!;
     return Semantics(
       header: true,
       child: LayoutBuilder(
         builder: (context, limites) {
-          final maior = _larguraDaMaiorPalavra(estilo, escala);
-          final reducao = math.min(1.0, limites.maxWidth / maior);
+          final cabe = limites.maxWidth / _larguraDaMaiorPalavra(estilo);
+          final fator = math.min(escala, cabe);
           return Text(
             texto,
-            style: estilo.copyWith(fontSize: estilo.fontSize! * reducao),
+            textScaler: TextScaler.noScaling,
+            style: estilo.copyWith(
+              fontSize: estilo.fontSize! * fator,
+              letterSpacing: estilo.letterSpacing! * fator,
+            ),
           );
         },
       ),
     );
   }
 
-  double _larguraDaMaiorPalavra(TextStyle estilo, TextScaler escala) {
+  double _larguraDaMaiorPalavra(TextStyle estilo) {
     final medidor = TextPainter(
       text: TextSpan(text: texto, style: estilo),
       textDirection: TextDirection.ltr,
-      textScaler: escala,
     )..layout();
     final largura = medidor.minIntrinsicWidth;
     medidor.dispose();
-    return largura;
+    // 1 px de folga para o arredondamento das medidas.
+    return largura + 1;
   }
 }
 

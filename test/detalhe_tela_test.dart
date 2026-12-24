@@ -41,7 +41,7 @@ void main() {
     }
     expect(naTela(find.byType(NavegacaoInferior)), findsNothing);
     expect(naTela(find.byTooltip('Ajustes')), findsNothing);
-    expect(tester.getSize(naTela(find.byType(Campo))).height, 552);
+    expect(tester.getSize(naTela(find.byType(Campo))).height, 568);
   });
 
   testWidgets('oculta o étimo nulo', (tester) async {
@@ -129,7 +129,7 @@ void main() {
   testWidgets('C5 para 16 acima da área do sistema ao rolar', (tester) async {
     tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
     await abrirApp(tester, tela: DetalheTela(palavra: fado));
-    expect(tester.getRect(find.byType(AcoesPalavra)).center.dy, 552);
+    expect(tester.getRect(find.byType(AcoesPalavra)).center.dy, 568);
     await tester.drag(naTela(find.byType(Scrollable)), const Offset(0, -2000));
     await tester.pumpAndSettle();
     final acoes = tester.getRect(find.byType(AcoesPalavra));

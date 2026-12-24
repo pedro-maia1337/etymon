@@ -2,8 +2,6 @@
 
 /// Ícones de linha, em 24 × 24 (seção 9.7 da bíblia).
 abstract final class Icones {
-  static const hoje =
-      'M12 6.75V19.5M12 6.75L9.5 4.75H2.75V17.5H9.5L12 19.5L14.5 17.5H21.25V4.75H14.5Z';
   static const lexico =
       'M4.75 9.75H19.25V20.25H4.75ZM6.75 6.75H17.25M8.75 3.75H15.25';
   static const categorias =

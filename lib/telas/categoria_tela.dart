@@ -90,7 +90,7 @@ class _CampoCategoria extends StatelessWidget {
                   Icone(iconesOrigem[categoria.id]!, cor: pastel, tamanho: 40),
                   const SizedBox(height: 8),
                 ],
-                TituloCampo(categoria.nome),
+                TituloCampo(categoria.nome, longo: categoria.nome.length > 9),
                 const SizedBox(height: 8),
                 Text(
                   quantidadePalavras(quantidade),
