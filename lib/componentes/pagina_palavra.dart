@@ -24,6 +24,8 @@ class PaginaPalavra extends StatefulWidget {
     required this.palavra,
     required this.barra,
     this.revelar,
+    this.folhas = const [],
+    this.aoSortear,
   });
 
   final Palavra palavra;
@@ -34,6 +36,13 @@ class PaginaPalavra extends StatefulWidget {
   /// De 0 a 1, enquanto a letra se forma. Nulo: ela já está pronta.
   final Animation<double>? revelar;
 
+  /// Letras que passam pelos sulcos durante [revelar], até a da palavra. Vazia:
+  /// a letra se forma da esquerda para a direita.
+  final List<String> folhas;
+
+  /// Mostra "Outra", ao lado de C5.
+  final VoidCallback? aoSortear;
+
   @override
   State<PaginaPalavra> createState() => _PaginaPalavraState();
 }
@@ -42,14 +51,17 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
   final _rolagem = ScrollController();
   final _campo = GlobalKey();
   double? _alturaCampo;
-  late _LetraViva _letra = _LetraViva(_rolagem, widget.revelar);
+  late _LetraViva _letra = _criarLetra();
+
+  _LetraViva _criarLetra() =>
+      _LetraViva(_rolagem, widget.revelar, widget.folhas);
 
   @override
   void didUpdateWidget(PaginaPalavra antiga) {
     super.didUpdateWidget(antiga);
     if (antiga.revelar == widget.revelar) return;
     _letra.dispose();
-    _letra = _LetraViva(_rolagem, widget.revelar);
+    _letra = _criarLetra();
   }
 
   static const _alturaAcoes = 52.0;
@@ -72,8 +84,11 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _medirCampo());
     final alturaCampo = _alturaCampo ?? MediaQuery.paddingOf(context).top + 521;
     final base = MediaQuery.paddingOf(context).bottom + 16;
+    final aoSortear = widget.aoSortear;
     return LayoutBuilder(
       builder: (context, limites) {
+        final outraEmbaixo =
+            aoSortear != null && _Outra.cabe(context, limites.maxWidth - 48);
         final fixa = limites.maxHeight - base - _alturaAcoes;
         final borda = alturaCampo - _alturaAcoes / 2;
         // Se a borda do campo passa da dobra, C5 espera por ela, para não
@@ -94,6 +109,8 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
                       palavra: widget.palavra,
                       barra: widget.barra,
                       letra: _letra,
+                      surgir: widget.folhas.isEmpty ? null : widget.revelar,
+                      aoSortear: outraEmbaixo ? null : aoSortear,
                     ),
                   ),
                   _Corpo(palavra: widget.palavra),
@@ -115,12 +132,19 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
               animation: _rolagem,
               builder: (context, child) {
                 return Positioned(
+                  left: 24,
                   right: 24,
                   top: topo(_rolagem.hasClients ? _rolagem.offset : 0),
                   child: child!,
                 );
               },
-              child: AcoesPalavra(palavra: widget.palavra),
+              child: Row(
+                children: [
+                  if (outraEmbaixo) _Outra(aoTocar: aoSortear),
+                  const Spacer(),
+                  AcoesPalavra(palavra: widget.palavra),
+                ],
+              ),
             ),
           ],
         );
@@ -132,7 +156,7 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
 /// A letra inscrita em T2 e T5: forma-se com [revelar] e, ao rolar, afina junto
 /// com o dedo até virar só sulco.
 class _LetraViva extends ChangeNotifier implements ValueListenable<Inscricao> {
-  _LetraViva(this.rolagem, this.revelar) {
+  _LetraViva(this.rolagem, this.revelar, this.folhas) {
     rolagem.addListener(notifyListeners);
     revelar?.addListener(notifyListeners);
   }
@@ -141,12 +165,17 @@ class _LetraViva extends ChangeNotifier implements ValueListenable<Inscricao> {
 
   final ScrollController rolagem;
   final Animation<double>? revelar;
+  final List<String> folhas;
 
   @override
   Inscricao get value {
     final rolado = rolagem.hasClients ? rolagem.offset : 0.0;
     final resta = 1 - (rolado / _some).clamp(0.0, 1.0);
     final t = revelar?.value ?? 1;
+    if (folhas.isNotEmpty) {
+      final folha = Inscricao.folhear(t, folhas);
+      return Inscricao((x) => resta * folha.engrossado(x), letra: folha.letra);
+    }
     return Inscricao((x) => resta * Inscricao.revelar(t, x));
   }
 
@@ -164,11 +193,19 @@ class _CampoPalavra extends StatelessWidget {
     required this.palavra,
     required this.barra,
     required this.letra,
+    this.surgir,
+    this.aoSortear,
   });
 
   final Palavra palavra;
   final Widget barra;
   final ValueListenable<Inscricao> letra;
+
+  /// O nome aparece no último quarto, junto com a letra dele.
+  final Animation<double>? surgir;
+
+  /// "Outra" no alto, quando não cabe ao lado de C5.
+  final VoidCallback? aoSortear;
 
   @override
   Widget build(BuildContext context) {
@@ -177,7 +214,26 @@ class _CampoPalavra extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          barra,
+          if (aoSortear case final aoSortear?)
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Row(
+                children: [
+                  Expanded(child: barra),
+                  IconButton(
+                    tooltip: 'Outra',
+                    constraints: const BoxConstraints.tightFor(
+                      width: 48,
+                      height: 48,
+                    ),
+                    onPressed: aoSortear,
+                    icon: Icone(Icones.livro, cor: cores.sobreCampo),
+                  ),
+                ],
+              ),
+            )
+          else
+            barra,
           const SizedBox(height: 5),
           Caneluras.letra(
             palavra: palavra.palavra,
@@ -192,32 +248,106 @@ class _CampoPalavra extends StatelessWidget {
             child: ConstrainedBox(
               // O campo tem a mesma altura com palavra curta ou longa.
               constraints: const BoxConstraints(minHeight: 164),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    romano(palavra.id),
-                    semanticsLabel: '${palavra.id}',
-                    style: Tipografia.leitura.copyWith(
-                      color: cores.pastelNoCampo,
+              child: _Surgir(
+                animacao: surgir,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      romano(palavra.id),
+                      semanticsLabel: '${palavra.id}',
+                      style: Tipografia.leitura.copyWith(
+                        color: cores.pastelNoCampo,
+                      ),
                     ),
-                  ),
-                  Semantics(
-                    header: true,
-                    child: _PalavraGrande(palavra.palavra),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    palavra.classe,
-                    style: Tipografia.meta.copyWith(color: cores.pastelNoCampo),
-                  ),
-                ],
+                    Semantics(
+                      header: true,
+                      // Depois de "Outra", o leitor de tela diz a palavra nova.
+                      liveRegion: surgir != null,
+                      child: _PalavraGrande(palavra.palavra),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      palavra.classe,
+                      style: Tipografia.meta.copyWith(
+                        color: cores.pastelNoCampo,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _Surgir extends StatelessWidget {
+  const _Surgir({required this.animacao, required this.child});
+
+  final Animation<double>? animacao;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => animacao == null
+      ? child
+      : FadeTransition(
+          opacity: animacao!.drive(CurveTween(curve: const Interval(.75, 1))),
+          alwaysIncludeSemantics: true,
+          child: child,
+        );
+}
+
+/// Cápsula "Outra", à esquerda de C5, que sorteia de novo.
+class _Outra extends StatelessWidget {
+  const _Outra({required this.aoTocar});
+
+  final VoidCallback aoTocar;
+
+  static const _texto = 'Outra';
+
+  /// Se cabe ao lado de C5 com o maior nome dela, "Favoritada".
+  static bool cabe(BuildContext context, double largura) {
+    double medir(String texto) => TextPainter.computeWidth(
+      text: TextSpan(text: texto, style: Tipografia.botao),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.5),
+    );
+    const semTexto = (14 + 24 + 8 + 16) + 12 + (18 + 24 + 10 + 18 + 1 + 58);
+    return semTexto + medir(_texto) + medir('Favoritada') <= largura;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // A cápsula é clara nos dois temas, e o texto dela é o do tema claro.
+    final cor = Cores.claro.texto;
+    return Semantics(
+      button: true,
+      child: Material(
+        color: Cores.de(context).pastelNoCampo,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: aoTocar,
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.5,
+            child: Container(
+              height: 52,
+              padding: const EdgeInsets.only(left: 14, right: 16),
+              child: Row(
+                spacing: 8,
+                children: [
+                  Icone(Icones.livro, cor: cor),
+                  Text(_texto, style: Tipografia.botao.copyWith(color: cor)),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

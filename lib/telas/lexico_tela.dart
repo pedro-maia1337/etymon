@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import '../componentes/campo.dart';
 import '../componentes/campo_busca.dart';
 import '../componentes/estado_vazio.dart';
+import '../componentes/icone.dart';
 import '../componentes/item_lista.dart';
 import '../dados/formatos.dart';
 import '../design/cores.dart';
+import '../design/desenhos.dart';
 import '../design/tipografia.dart';
 import '../estado/estado_app.dart';
+import '../navegacao.dart';
 
 /// T3 Léxico.
 class LexicoTela extends StatefulWidget {
@@ -50,7 +53,15 @@ class _LexicoTelaState extends State<LexicoTela> {
       titulo: 'Léxico',
       abaixo: Padding(
         padding: const EdgeInsets.only(top: 20),
-        child: CampoBusca(controle: _busca, aoMudar: _aoMudarBusca),
+        child: Row(
+          spacing: 10,
+          children: [
+            Expanded(
+              child: CampoBusca(controle: _busca, aoMudar: _aoMudarBusca),
+            ),
+            const _AoAcaso(),
+          ],
+        ),
       ),
     );
     final lista = CustomScrollView(
@@ -86,6 +97,29 @@ class _LexicoTelaState extends State<LexicoTela> {
         alto,
         Expanded(child: lista),
       ],
+    );
+  }
+}
+
+/// Botão que abre uma palavra sorteada.
+class _AoAcaso extends StatelessWidget {
+  const _AoAcaso();
+
+  @override
+  Widget build(BuildContext context) {
+    final cores = Cores.de(context);
+    return IconButton(
+      tooltip: 'Abrir ao acaso',
+      constraints: const BoxConstraints.tightFor(width: 52, height: 52),
+      style: IconButton.styleFrom(
+        backgroundColor: cores.superficie,
+        shape: const CircleBorder(),
+      ),
+      onPressed: () {
+        FocusManager.instance.primaryFocus?.unfocus();
+        abrirAcaso(context);
+      },
+      icon: Icone(Icones.livro, cor: cores.verde),
     );
   }
 }
