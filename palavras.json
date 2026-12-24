@@ -1,5 +1,5 @@
 {
-  "versao": 6,
+  "versao": 7,
   "idioma": "pt-BR",
   "temas": [
     {
@@ -14532,6 +14532,44 @@
       "certeza": "alta",
       "fonte_etimo": "Wiktionary",
       "revisado": true
+    }
+  ],
+  "familias": [
+    {
+      "raiz": "phérein",
+      "lingua": "do grego",
+      "sentido": "'levar, suportar'",
+      "palavras": [
+        "euforia",
+        "metáfora",
+        "semáforo",
+        "disforia",
+        "periferia"
+      ]
+    },
+    {
+      "raiz": "portus",
+      "lingua": "do latim",
+      "sentido": "'porto, passagem'",
+      "palavras": [
+        "porto",
+        "oportunidade",
+        "passaporte",
+        "importuno",
+        "Portugal"
+      ]
+    },
+    {
+      "raiz": "fatum",
+      "lingua": "do latim",
+      "sentido": "'aquilo que foi dito'",
+      "palavras": [
+        "fado",
+        "fada",
+        "fatal",
+        "fadado",
+        "enfadar"
+      ]
     }
   ]
 }

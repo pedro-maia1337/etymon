@@ -31,6 +31,21 @@ class Acervo {
 
   Palavra get palavraDoDia => liberadas.first;
 
+  late final Map<String, Palavra> _porNome = {
+    for (final p in liberadas) p.palavra.toLowerCase(): p,
+  };
+
+  /// A palavra citada em outra, se já foi liberada. As futuras e as que não
+  /// existem no arquivo dão nulo, sem diferença entre elas (seção 3.2).
+  Palavra? liberada(String nome) => _porNome[nome.toLowerCase()];
+
+  Familia? familiaDe(Palavra palavra) {
+    for (final f in conteudo.familias) {
+      if (f.palavras.contains(palavra.palavra)) return f;
+    }
+    return null;
+  }
+
   /// Dia em que a palavra foi publicada pela última vez.
   DateTime dataDe(Palavra palavra) {
     final atras = (_posicao - palavra.id) % conteudo.palavras.length;

@@ -12,12 +12,37 @@ class Categoria {
   final TipoCategoria tipo;
 }
 
+/// Uma raiz e as palavras que vêm dela (seção 3.6 da bíblia).
+class Familia {
+  const Familia({
+    required this.raiz,
+    required this.lingua,
+    required this.sentido,
+    required this.palavras,
+  });
+
+  factory Familia.deJson(Map<String, dynamic> json) => Familia(
+    raiz: json['raiz'] as String,
+    lingua: json['lingua'] as String,
+    sentido: json['sentido'] as String,
+    palavras: (json['palavras'] as List).cast<String>(),
+  );
+
+  final String raiz;
+  final String lingua;
+  final String sentido;
+
+  /// Na ordem da tela. Algumas podem ser futuras ou não estar no arquivo.
+  final List<String> palavras;
+}
+
 /// Todo o `palavras.json`, na ordem do arquivo.
 class Conteudo {
   const Conteudo({
     required this.palavras,
     required this.temas,
     required this.origens,
+    this.familias = const [],
   });
 
   factory Conteudo.ler(String texto) {
@@ -33,10 +58,15 @@ class Conteudo {
       ],
       temas: categorias('temas', TipoCategoria.tema),
       origens: categorias('grupos_origem', TipoCategoria.origem),
+      familias: [
+        for (final f in raiz['familias'] as List)
+          Familia.deJson(f as Map<String, dynamic>),
+      ],
     );
   }
 
   final List<Palavra> palavras;
   final List<Categoria> temas;
   final List<Categoria> origens;
+  final List<Familia> familias;
 }

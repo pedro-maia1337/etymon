@@ -5,6 +5,7 @@ import 'dados/palavra.dart';
 import 'telas/ajustes_tela.dart';
 import 'telas/categoria_tela.dart';
 import 'telas/detalhe_tela.dart';
+import 'telas/familia_tela.dart';
 
 final navegador = GlobalKey<NavigatorState>();
 
@@ -18,6 +19,13 @@ Future<void> abrirDetalhe(BuildContext context, Palavra palavra) =>
 /// T6
 Future<void> abrirAjustes(BuildContext context) =>
     _abrir(context, const AjustesTela());
+
+/// T9, a partir de uma das palavras da família.
+Future<void> abrirFamilia(
+  BuildContext context,
+  Familia familia,
+  Palavra palavra,
+) => _abrir(context, FamiliaTela(familia: familia, origem: palavra));
 
 /// T8
 Future<void> abrirCategoria(BuildContext context, Categoria categoria) =>
