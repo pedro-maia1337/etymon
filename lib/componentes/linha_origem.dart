@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
 
 import '../dados/conteudo.dart';
+import '../dados/formatos.dart';
 import '../design/cores.dart';
 import '../design/desenhos.dart';
 import '../design/tipografia.dart';
 import '../navegacao.dart';
 import 'icone.dart';
 
-/// C13 Item de categoria, de origem, sobre o campo verde. O toque abre T8.
+/// C13 Item de categoria, de origem, sobre o campo verde. O toque abre T8, ou
+/// chama [aoTocar] em T10, onde também aparece a quantidade.
 class LinhaOrigem extends StatelessWidget {
-  const LinhaOrigem({super.key, required this.categoria});
+  const LinhaOrigem({
+    super.key,
+    required this.categoria,
+    this.quantidade,
+    this.aoTocar,
+  });
 
   final Categoria categoria;
+  final int? quantidade;
+  final VoidCallback? aoTocar;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +32,7 @@ class LinhaOrigem extends StatelessWidget {
         child: InkWell(
           highlightColor: cores.pastelNoCampo.withValues(alpha: .24),
           splashColor: Colors.transparent,
-          onTap: () => abrirCategoria(context, categoria),
+          onTap: aoTocar ?? () => abrirCategoria(context, categoria),
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 24),
             padding: const EdgeInsets.only(top: 11, bottom: 12),
@@ -48,6 +57,12 @@ class LinhaOrigem extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (quantidade case final quantas?)
+                  Text(
+                    '$quantas',
+                    semanticsLabel: quantidadePalavras(quantas),
+                    style: Tipografia.meta.copyWith(color: cores.pastelNoCampo),
+                  ),
               ],
             ),
           ),

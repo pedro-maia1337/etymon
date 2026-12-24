@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../componentes/bloco_tema.dart';
 import '../componentes/campo.dart';
+import '../componentes/icone.dart';
 import '../componentes/linha_origem.dart';
+import '../componentes/mapa_origens.dart';
 import '../dados/acervo.dart';
 import '../design/cores.dart';
+import '../design/desenhos.dart';
 import '../design/tipografia.dart';
 import '../estado/estado_app.dart';
+import '../navegacao.dart';
 
 /// T7 Categorias.
 class CategoriasTela extends StatelessWidget {
@@ -41,7 +45,16 @@ class CategoriasTela extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _Rotulo('Origem', cor: cores.pastelNoCampo, abaixo: 16),
+                        const _AltoOrigem(),
+                        MapaOrigens(
+                          quantidades: {
+                            for (final o in acervo.origens)
+                              o.id: acervo.daCategoria(o).length,
+                          },
+                          altura: 210,
+                          aoTocar: (_) => abrirMapa(context),
+                        ),
+                        const SizedBox(height: 16),
                         for (final origem in acervo.origens)
                           LinhaOrigem(categoria: origem),
                       ],
@@ -53,6 +66,50 @@ class CategoriasTela extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// "Origem" e o link para T10. Se não couberem na mesma linha, o link desce.
+class _AltoOrigem extends StatelessWidget {
+  const _AltoOrigem();
+
+  @override
+  Widget build(BuildContext context) {
+    final cores = Cores.de(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 18, 24, 8),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              'Origem',
+              style: Tipografia.meta.copyWith(color: cores.pastelNoCampo),
+            ),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(
+              minimumSize: const Size(48, 48),
+              padding: EdgeInsets.zero,
+              foregroundColor: cores.sobreCampo,
+              textStyle: Tipografia.botao,
+              shape: const RoundedRectangleBorder(),
+            ),
+            onPressed: () => abrirMapa(context),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 10,
+              children: [
+                const Flexible(child: Text('Abrir o mapa')),
+                Icone(Icones.seta, cor: cores.sobreCampo),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
