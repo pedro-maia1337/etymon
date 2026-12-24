@@ -100,6 +100,10 @@ class Caneluras extends StatelessWidget {
   /// Muda a letra sem reconstruir a tela. Nulo: a letra está pronta.
   final ValueListenable<Inscricao>? inscricao;
 
+  /// Desenha fora da árvore de widgets, como na imagem compartilhada.
+  void pintar(Canvas canvas, Size size) =>
+      _CanelurasPainter(this).paint(canvas, size);
+
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: CustomPaint(
