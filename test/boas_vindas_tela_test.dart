@@ -12,7 +12,7 @@ void main() {
   testWidgets('mostra os textos da bíblia e a palavra do dia', (tester) async {
     await abrirApp(tester, estado: await criarEstado(guardado: {}));
     for (final texto in [
-      'etymon',
+      'εtymon',
       'Uma palavra por dia, e a história que ela carrega.',
       'saudade',
       'Adicionar widget',
@@ -95,10 +95,15 @@ void main() {
       tamanho: const Size(320, 568),
       escalaTexto: 2,
     );
-    final nome = find.text('etymon');
+    final nome = find.text('εtymon');
     expect(tester.getRect(nome).right, lessThanOrEqualTo(320 - 24));
     expect(
-      tester.renderObject<RenderParagraph>(nome).size.height,
+      tester
+          .renderObject<RenderParagraph>(
+            find.descendant(of: nome, matching: find.byType(RichText)),
+          )
+          .size
+          .height,
       moreOrLessEquals(104),
       reason: 'o nome fica em uma linha',
     );

@@ -98,9 +98,9 @@ void main() {
   testWidgets('mede os blocos e as linhas como na bíblia', (tester) async {
     await abrirCategorias(tester);
     final blocos = find.byType(BlocoTema);
-    expect(tester.getSize(blocos.first), const Size(342, 212));
+    expect(tester.getSize(blocos.first), const Size(342, 218));
     for (var i = 1; i < 11; i++) {
-      expect(tester.getSize(blocos.at(i)), const Size(165, 212));
+      expect(tester.getSize(blocos.at(i)), const Size(165, 218));
     }
     expect(
       tester.getTopLeft(blocos.at(2)) - tester.getTopRight(blocos.at(1)),

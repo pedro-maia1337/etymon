@@ -91,7 +91,7 @@ class _CampoCategoria extends StatelessWidget {
                   const SizedBox(height: 8),
                 ],
                 TituloCampo(categoria.nome, longo: categoria.nome.length > 9),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 Text(
                   quantidadePalavras(quantidade),
                   style: Tipografia.meta.copyWith(color: pastel),

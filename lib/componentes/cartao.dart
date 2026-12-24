@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../dados/palavra.dart';
 import '../design/cores.dart';
 import '../design/tipografia.dart';
+import '../nome.dart';
 import 'caneluras.dart';
 
 enum FormatoCartao {
@@ -83,7 +84,7 @@ class CartaoPainter extends CustomPainter {
     );
     _escrever(
       canvas,
-      'etymon',
+      nomeDesenhado,
       Tipografia.leitura.copyWith(
         fontSize: vertical ? 19 : 16,
         color: cores.sobreCampo,

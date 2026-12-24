@@ -197,6 +197,8 @@ class _Liberada extends StatelessWidget {
                         ],
                       ),
                     ),
+                    // Afasta a cauda de p e g do resumo.
+                    const SizedBox(height: 3),
                     Text(
                       palavra.resumo,
                       style: Tipografia.resumoLista.copyWith(

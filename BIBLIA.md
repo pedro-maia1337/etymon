@@ -2,8 +2,8 @@
 
 Fonte única da verdade sobre o produto. Vale para design (Paper) e para código (Flutter).
 
-- **Versão:** 1.16, de 24 de dezembro de 2026
-- **Nome do app:** etymon, sempre em minúsculas
+- **Versão:** 1.17, de 24 de dezembro de 2026
+- **Nome do app:** etymon, sempre em minúsculas. Como desenho, em T1, na imagem compartilhada e no ícone, o "e" vira o épsilon grego: εtymon. Em textos, no nome embaixo do ícone e no leitor de tela, é sempre "etymon". As referências visuais ainda mostram T1 e a imagem com "e"
 - **Conteúdo:** `palavras.json`, na mesma pasta deste arquivo
 - **Referência visual:** `design/referencia.html` (tema claro) e `design/referencia-escuro.html` (tema escuro), para abrir no navegador, cada uma com sua imagem `.png`. As telas de F10 a F14 estão em `design/novidades.html`, nos dois temas
 - **Desenhos das categorias:** `design/icones/temas` e `design/icones/origens`, em SVG, com o `id` da categoria no nome. O marcador de T4 vazio é `design/icones/marcador.svg`
@@ -330,7 +330,7 @@ Detalhes de forma:
 - **C10, escolha de aparência:** folha como a de C9, com título "Aparência" e uma linha de 60 por opção. A ativa fica em `verde`, peso 500, com um sinal de visto à direita. A escolha vale na hora; sem botão de confirmar
 - **C10, permissão negada:** abaixo da chave desligada, texto em `textoSuave` e "Abrir ajustes" em cápsula de 52, fundo `texto`, conteúdo em `sobreVerde`
 - **C11 e C12:** fundo `campo`. Em C11, letra inscrita no alto, em toda a largura; em C12, no canto superior direito
-- **C13, tema:** bloco de 165 × 212, cantos de 16, em duas colunas com intervalo de 12. O primeiro ocupa a largura toda. Em cima, faixa de caneluras de 140 com a figura; embaixo, nome em EB Garamond 24 / 26 (32 / 36 no primeiro) e quantidade sobrescrita
+- **C13, tema:** bloco de 165 × 218, cantos de 16, em duas colunas com intervalo de 12. O primeiro ocupa a largura toda. Em cima, faixa de caneluras de 140 com a figura; embaixo, nome em EB Garamond 24 / 26 (32 / 36 no primeiro) e quantidade sobrescrita
 - **C13, tons dos blocos no tema claro** (os do escuro estão em 9.4)**:** escuro (`texto`), verde (`campo`) e claro (`pastel`), só para dar ritmo; não identificam a categoria. Na ordem da seção 4: escuro, verde, claro, claro, escuro, verde, claro, claro, verde, escuro, claro. Figura em `pastel` nos blocos escuros e verdes, e em `verde` nos claros
 - **C13, origem:** linha de 56 de altura, ícone de 24 em `pastel`, nome em EB Garamond 26 / 32 em `sobreVerde`, divisória em `pastel` a 24%. Sem quantidade em T7; em T10, a quantidade fica à direita, em `meta`
 - **C14:** palavra em `item`, resumo em `resumoLista`, seta à direita em `verde`, divisória no fim
@@ -395,7 +395,7 @@ fio     = linha de 1 px no centro de cada sulco, cor pastel a 32% (55% na faixa 
 barra   = 62% da largura do sulco, no centro, cor pastel, recortada pela letra
 ```
 
-- **Letra:** primeira letra da palavra, em maiúscula, sem acento, EB Garamond 400, centralizada. Tamanho da fonte = altura da letra ÷ 0,65
+- **Letra:** primeira letra da palavra, em maiúscula, sem acento, EB Garamond 400, centralizada. Tamanho da fonte = altura da letra ÷ 0,65, ou menor, se for preciso para a letra inteira caber na faixa: a cauda do Q desce 0,248 do corpo, e a do J, 0,2
 - **O leitor de tela ignora a letra e as caneluras**
 
 | Onde | Sulcos | Altura da faixa | Altura da letra |
@@ -484,6 +484,7 @@ As duas foram testadas com todos os textos de `palavras.json`, inclusive letras 
 | `aba` | Commissioner | 12 / 16 | 500 | Nomes em C1 |
 
 - A palavra sempre em minúsculas, como no dicionário, e em uma só linha. A mais larga é "serendipidade", com cerca de 338 px no menor tamanho, dentro dos 342 disponíveis. O campo verde de T2 e T5 tem sempre 568 de altura.
+- Palavra com cauda (g, j, p, q, ç) sobe 13,45% do corpo em C3, para não tocar a classe. Entre a cauda e o texto de baixo ficam ao menos 6 px em C3.
 - Títulos com entreletra de −1,5%.
 - Texto alinhado à esquerda. Nada centralizado, exceto T1.
 - Rótulos em caixa normal, sem maiúsculas espaçadas.
@@ -523,11 +524,11 @@ Seguem o tema do celular, não o de T6. No Android, a área varia com a tela ini
 
 ### 9.9.1 Ícone do app
 
-O "e" minúsculo de etymon, em EB Garamond, inscrito em 19 sulcos. Fundo `campo` e letra em `pastel`, as cores do tema claro, iguais nos dois temas. O Android também tem a versão de uma cor só, para os ícones temáticos.
+O "ε" de εtymon, em EB Garamond, inscrito em 19 sulcos. Fundo `campo` e letra em `pastel`, as cores do tema claro, iguais nos dois temas. O Android também tem a versão de uma cor só, para os ícones temáticos.
 
 ### 9.9.2 Imagem compartilhada
 
-PNG de 1080 × 1920 ou 1080 × 1080, com as cores do tema claro nos dois temas: letra inscrita, palavra, resumo e "etymon". Nada além disso.
+PNG de 1080 × 1920 ou 1080 × 1080, com as cores do tema claro nos dois temas: letra inscrita, palavra, resumo e "εtymon". Nada além disso.
 
 ### 9.10 Acessibilidade
 
@@ -623,6 +624,8 @@ Pare ao fim de cada etapa e espere a aprovação.
 | D26 | Mapa das origens, em T10 e em T7 (6 e 7) |
 | D27 | Abrir ao acaso, em T3 (3.8) |
 | D28 | Compartilhar como imagem, com o texto como segunda opção (C15 e 9.9.2) |
+| D29 | O nome é "etymon"; o épsilon grego (εtymon) é só desenho, em T1, na imagem compartilhada e no ícone (9.9.1 e 9.9.2). Revê D20 |
+| D30 | Nenhuma cauda (g, j, p, q, ç) toca o texto de baixo, e a letra inscrita cabe inteira na faixa, com a cauda do Q e do J (9.2 e 9.5) |
 
 ### Propostas a confirmar
 

@@ -93,8 +93,8 @@ class BlocoTema extends StatelessWidget {
                 cor: figura,
               ),
               Container(
-                constraints: const BoxConstraints(minHeight: 72),
-                padding: EdgeInsets.fromLTRB(16, folga, 12, largo ? 18 : 6),
+                constraints: const BoxConstraints(minHeight: 78),
+                padding: EdgeInsets.fromLTRB(16, folga, 12, largo ? 18 : 12),
                 child: _Nome(
                   categoria.nome,
                   quantidade: quantidade,

@@ -9,6 +9,7 @@ import android.graphics.Path
 import android.graphics.Typeface
 import java.text.Normalizer
 import kotlin.math.PI
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
@@ -103,11 +104,14 @@ class DesenhoWidget(context: Context, larguraDp: Float, alturaDp: Float) {
         }
         noPastel.save()
         noPastel.clipPath(barras)
-        val pincel = pincel(garamond, alturaLetra / .65f)
+        // A letra inteira cabe na faixa, com a cauda do Q e do J.
+        val (acima, abaixo) = alcance(letra)
+        val corpo = min(alturaLetra / .65f, alt / (acima + abaixo))
+        val pincel = pincel(garamond, corpo)
         noPastel.drawText(
             letra,
             x + (larg - pincel.measureText(letra)) / 2,
-            (alt + alturaLetra) / 2,
+            max(acima * corpo, min((alt + alturaLetra) / 2, alt - abaixo * corpo)),
             pincel,
         )
         noPastel.restore()
@@ -179,6 +183,16 @@ class DesenhoWidget(context: Context, larguraDp: Float, alturaDp: Float) {
 
     private companion object {
         const val MARGEM = 16f
+
+        /** Acima e abaixo da linha de base, como em `caneluras.dart`. */
+        fun alcance(letra: String): Pair<Float, Float> = when (letra) {
+            "A" -> .686f to .005f
+            "J" -> .653f to .2f
+            "Q" -> .664f to .248f
+            "T" -> .694f to .005f
+            "Z" -> .676f to .005f
+            else -> .664f to .023f
+        }
 
         /** Primeira letra, em maiúscula e sem acento. */
         fun inicial(palavra: String): String =

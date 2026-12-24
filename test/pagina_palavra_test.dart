@@ -1,10 +1,13 @@
 import 'package:etymon/componentes/icone.dart';
 import 'package:etymon/componentes/pagina_palavra.dart';
+import 'package:etymon/dados/formatos.dart';
 import 'package:etymon/dados/palavra.dart';
 import 'package:etymon/design/cores.dart';
+import 'package:etymon/design/tipografia.dart';
 import 'package:etymon/servicos/compartilhar.dart';
 import 'package:etymon/telas/categoria_tela.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -40,6 +43,17 @@ Future<void> _irAoFim(WidgetTester tester) async {
       .position;
   posicao.jumpTo(posicao.maxScrollExtent);
   await tester.pumpAndSettle();
+}
+
+double _linhaDeBase(WidgetTester tester, Finder texto) {
+  final caixa = tester.renderObject<RenderParagraph>(
+    find.descendant(of: texto, matching: find.byType(RichText)),
+  );
+  final base = caixa.getDryBaseline(
+    caixa.constraints,
+    TextBaseline.alphabetic,
+  )!;
+  return caixa.localToGlobal(Offset(0, base)).dy;
 }
 
 void main() {
@@ -104,6 +118,23 @@ void main() {
         expect(corpo, inInclusiveRange(64, 108), reason: p.palavra);
         if (corpo < 108) expect(area.right, closeTo(364, 1), reason: p.palavra);
         expect(_campo(tester).bottom, closeTo(568, .5), reason: p.palavra);
+        // A cauda de g, j, p, q e ç desce 29% do corpo.
+        final cauda = Tipografia.temCauda(p.palavra) ? corpo * .29 : 0;
+        final altoDaClasse =
+            _linhaDeBase(tester, _na(find.text(p.classe)).first) - 14 * .76;
+        expect(
+          altoDaClasse - _linhaDeBase(tester, texto) - cauda,
+          greaterThan(6),
+          reason: p.palavra,
+        );
+        final numero = _na(find.text(romano(p.id))).first;
+        expect(
+          _linhaDeBase(tester, texto) -
+              corpo * .71 -
+              _linhaDeBase(tester, numero),
+          greaterThan(6),
+          reason: p.palavra,
+        );
       }
     });
   }

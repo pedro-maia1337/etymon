@@ -7,6 +7,7 @@ import '../dados/palavra.dart';
 import '../design/cores.dart';
 import '../design/tipografia.dart';
 import '../estado/estado_app.dart';
+import '../nome.dart';
 import '../servicos/widget_inicial.dart';
 
 /// T1 Boas-vindas.
@@ -80,7 +81,8 @@ class _Apresentacao extends StatelessWidget {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            'etymon',
+            nomeDesenhado,
+            semanticsLabel: nomeDoApp,
             style: Tipografia.abertura.copyWith(color: cores.sobreCampo),
           ),
         ),

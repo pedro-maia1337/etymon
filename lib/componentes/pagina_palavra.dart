@@ -380,12 +380,19 @@ class _PalavraGrande extends StatelessWidget {
         final largura = medidor.width;
         medidor.dispose();
         final cabe = estilo.fontSize! * (limites.maxWidth - 2) / largura;
-        return Text(
-          palavra,
-          maxLines: 1,
-          softWrap: false,
-          textScaler: TextScaler.noScaling,
-          style: estilo.copyWith(fontSize: math.min(maior, cabe)),
+        final corpo = math.min(maior, cabe);
+        // Com cauda (g, j, p, q, ç), a palavra sobe para não tocar a classe. O
+        // campo não cresce: há folga entre ela e o número.
+        final sobe = Tipografia.temCauda(palavra) ? corpo * .1345 : 0.0;
+        return Transform.translate(
+          offset: Offset(0, -sobe),
+          child: Text(
+            palavra,
+            maxLines: 1,
+            softWrap: false,
+            textScaler: TextScaler.noScaling,
+            style: estilo.copyWith(fontSize: corpo),
+          ),
         );
       },
     );
