@@ -1,6 +1,7 @@
 import 'package:etymon/componentes/campo.dart';
 import 'package:etymon/componentes/caneluras.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'apoio.dart';
@@ -65,17 +66,48 @@ void main() {
     });
   }
 
-  testWidgets('título não parte palavras com texto a 200%', (tester) async {
-    await abrirCampo(
+  for (final titulo in [
+    'Favoritos',
+    'Categorias',
+    'Ideias e descobertas',
+    'Outras línguas europeias',
+  ]) {
+    RenderParagraph paragrafo(WidgetTester tester) =>
+        tester.renderObject(find.text(titulo));
+
+    testWidgets('"$titulo" não parte palavras com texto a 200%', (
       tester,
-      const CampoTitulo(titulo: 'Categorias'),
-      tamanho: const Size(320, 568),
-      escalaTexto: 2,
-    );
-    final titulo = tester.getRect(find.byType(TituloCampo));
-    expect(titulo.height, lessThan(104));
-    expect(titulo.right, lessThanOrEqualTo(296));
-  });
+    ) async {
+      await abrirCampo(
+        tester,
+        CampoTitulo(titulo: titulo),
+        tamanho: const Size(320, 568),
+        escalaTexto: 2,
+      );
+      for (final palavra in RegExp(r'\S+').allMatches(titulo)) {
+        final linhas = paragrafo(tester)
+            .getBoxesForSelection(
+              TextSelection(
+                baseOffset: palavra.start,
+                extentOffset: palavra.end,
+              ),
+            )
+            .map((caixa) => caixa.top.round())
+            .toSet();
+        expect(linhas, hasLength(1), reason: palavra[0]);
+      }
+      // Diminui só o bastante: a palavra mais larga ocupa quase toda a linha.
+      expect(
+        paragrafo(tester).getMinIntrinsicWidth(double.infinity),
+        inInclusiveRange(268, 272.01),
+      );
+    });
+
+    testWidgets('"$titulo" não muda no tamanho normal', (tester) async {
+      await abrirCampo(tester, CampoTitulo(titulo: titulo));
+      expect(paragrafo(tester).text.style!.fontSize, 48);
+    });
+  }
 
   testWidgets('título longo quebra entre palavras', (tester) async {
     await abrirCampo(tester, const TituloCampo('Outras línguas europeias'));
