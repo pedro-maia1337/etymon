@@ -193,7 +193,7 @@ void main() {
     expect(estado.favoritas, isEmpty);
   });
 
-  testWidgets('compartilhar envia o texto da palavra', (tester) async {
+  testWidgets('"Só o texto" envia o texto da palavra', (tester) async {
     const canal = MethodChannel('dev.fluttercommunity.plus/share');
     final chamadas = <MethodCall>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(canal, (
@@ -213,6 +213,9 @@ void main() {
     final botao = _na(find.byTooltip('Compartilhar'));
     expect(tester.getSize(botao).shortestSide, greaterThanOrEqualTo(48));
     await tester.tap(botao);
+    await tester.pumpAndSettle();
+    expect(chamadas, isEmpty);
+    await tester.tap(find.text('Só o texto'));
     await tester.pumpAndSettle();
     expect(chamadas.single.method, 'share');
     expect((chamadas.single.arguments as Map)['text'], textoCompartilhado(p));

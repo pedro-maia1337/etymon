@@ -11,9 +11,9 @@ import '../design/desenhos.dart';
 import '../design/tipografia.dart';
 import '../estado/estado_app.dart';
 import '../navegacao.dart';
-import '../servicos/compartilhar.dart';
 import 'campo.dart';
 import 'caneluras.dart';
+import 'folha_compartilhar.dart';
 import 'icone.dart';
 import 'linha_palavra.dart';
 
@@ -628,7 +628,7 @@ class AcoesPalavra extends StatelessWidget {
                   message: 'Compartilhar',
                   excludeFromSemantics: true,
                   child: InkWell(
-                    onTap: () => compartilhar(palavra),
+                    onTap: () => abrirCompartilhar(context, palavra),
                     child: SizedBox(
                       width: 58,
                       height: 52,
