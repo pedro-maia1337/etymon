@@ -14,6 +14,7 @@ import '../servicos/compartilhar.dart';
 import 'campo.dart';
 import 'caneluras.dart';
 import 'icone.dart';
+import 'linha_palavra.dart';
 
 /// O que T2 e T5 têm em comum: campo verde com a letra inscrita, C3 e C5.
 class PaginaPalavra extends StatefulWidget {
@@ -231,27 +232,7 @@ class _Corpo extends StatelessWidget {
           if (palavra.etimo case final etimo?)
             Text(etimo, style: Tipografia.etimo.copyWith(color: cores.verde)),
           Text(palavra.historia, style: leitura),
-          if (palavra.relacionadas.isNotEmpty)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 4,
-              children: [
-                Text(
-                  'Relacionadas',
-                  style: Tipografia.meta.copyWith(color: cores.textoSuave),
-                ),
-                _Separados(
-                  itens: [
-                    for (final r in palavra.relacionadas)
-                      Text(
-                        r,
-                        style: leitura,
-                        textWidthBasis: TextWidthBasis.longestLine,
-                      ),
-                  ],
-                ),
-              ],
-            ),
+          if (palavra.relacionadas.isNotEmpty) _Relacionadas(palavra),
           _Separados(
             itens: [
               _LinkCategoria(acervo.temaDe(palavra)),
@@ -259,6 +240,86 @@ class _Corpo extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Item 8 de C3. As palavras já liberadas abrem T5; as outras são só texto.
+class _Relacionadas extends StatelessWidget {
+  const _Relacionadas(this.palavra);
+
+  final Palavra palavra;
+
+  @override
+  Widget build(BuildContext context) {
+    final cores = Cores.de(context);
+    final acervo = Escopo.de(context).acervo;
+    final ligadas = [for (final r in palavra.relacionadas) ?acervo.liberada(r)];
+    final citadas = [
+      for (final r in palavra.relacionadas)
+        if (acervo.liberada(r) == null) r,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Relacionadas',
+          style: Tipografia.meta.copyWith(color: cores.textoSuave),
+        ),
+        const SizedBox(height: 4),
+        for (final p in ligadas) LinhaPalavra(p),
+        if (ligadas.isNotEmpty && citadas.isNotEmpty)
+          const SizedBox(height: 12),
+        if (citadas.isNotEmpty)
+          _Separados(
+            itens: [
+              for (final r in citadas)
+                Text(
+                  r,
+                  style: Tipografia.leitura.copyWith(color: cores.texto),
+                  textWidthBasis: TextWidthBasis.longestLine,
+                ),
+            ],
+          ),
+        if (acervo.familiaDe(palavra) case final familia?)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: _LinkFamilia(familia, palavra),
+          ),
+      ],
+    );
+  }
+}
+
+class _LinkFamilia extends StatelessWidget {
+  const _LinkFamilia(this.familia, this.palavra);
+
+  final Familia familia;
+  final Palavra palavra;
+
+  @override
+  Widget build(BuildContext context) {
+    final verde = Cores.de(context).verde;
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          padding: EdgeInsets.zero,
+          foregroundColor: verde,
+          textStyle: Tipografia.botao,
+          shape: const RoundedRectangleBorder(),
+        ),
+        onPressed: () => abrirFamilia(context, familia, palavra),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 10,
+          children: [
+            Flexible(child: Text('Ver a família de ${familia.raiz}')),
+            Icone(Icones.seta, cor: verde),
+          ],
+        ),
       ),
     );
   }

@@ -100,6 +100,25 @@ abstract final class Tipografia {
     leadingDistribution: TextLeadingDistribution.even,
   );
 
+  /// Palavras de T9: as liberadas e as só citadas.
+  static const ramo = TextStyle(
+    fontFamily: garamond,
+    fontSize: 34,
+    height: 38 / 34,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
+  static const ramoCitado = TextStyle(
+    fontFamily: garamond,
+    fontSize: 24,
+    height: 30 / 24,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
   static const item = TextStyle(
     fontFamily: garamond,
     fontSize: 28,
