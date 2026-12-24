@@ -27,11 +27,7 @@ class CategoriasTela extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                // Acima disso, o título se parte no meio em 320 de largura.
-                MediaQuery.withClampedTextScaling(
-                  maxScaleFactor: 1.3,
-                  child: const CampoTitulo(titulo: 'Categorias'),
-                ),
+                const CampoTitulo(titulo: 'Categorias'),
                 _Rotulo('Tema', cor: cores.textoSuave, abaixo: 12),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),

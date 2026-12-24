@@ -83,10 +83,13 @@ class _Item extends StatelessWidget {
             children: [
               const SizedBox.shrink(),
               Icone(icone, cor: cor),
-              Text(
-                nome,
-                maxLines: 1,
-                style: Tipografia.aba.copyWith(color: cor),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  nome,
+                  maxLines: 1,
+                  style: Tipografia.aba.copyWith(color: cor),
+                ),
               ),
               if (ativo) Interponto(cor: cor, tamanho: 6),
             ],
