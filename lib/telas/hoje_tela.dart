@@ -10,8 +10,41 @@ import '../estado/estado_app.dart';
 import '../navegacao.dart';
 
 /// T2 Hoje.
-class HojeTela extends StatelessWidget {
+class HojeTela extends StatefulWidget {
   const HojeTela({super.key});
+
+  @override
+  State<HojeTela> createState() => _HojeTelaState();
+}
+
+class _HojeTelaState extends State<HojeTela>
+    with SingleTickerProviderStateMixin {
+  late final _revelar = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+    value: 1,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final estado = Escopo.de(context);
+    final semMovimento = MediaQuery.disableAnimationsOf(context);
+    final aVista =
+        estado.aba == Aba.hoje && (ModalRoute.isCurrentOf(context) ?? true);
+    if (!estado.faltaRevelar) return;
+    // Com outra tela na frente, a letra espera lisa até T2 aparecer.
+    _revelar.value = semMovimento ? 1 : 0;
+    if (!aVista) return;
+    estado.marcarRevelada();
+    if (!semMovimento) _revelar.forward();
+  }
+
+  @override
+  void dispose() {
+    _revelar.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +55,7 @@ class HojeTela extends StatelessWidget {
       key: ValueKey(palavra.id),
       palavra: palavra,
       barra: _BarraHoje(data: dataLonga(acervo.dataDe(palavra))),
+      revelar: _revelar,
     );
   }
 }
