@@ -44,7 +44,10 @@ class BoasVindasTela extends StatelessWidget {
                       ),
                       _Acoes(
                         cores: cores,
-                        aoAdicionarWidget: () => abrirGuiaWidget(context),
+                        aoAdicionarWidget: () async {
+                          await abrirGuiaWidget(context);
+                          estado.concluirBoasVindas();
+                        },
                         aoPular: estado.concluirBoasVindas,
                       ),
                     ],
@@ -70,9 +73,13 @@ class _Apresentacao extends StatelessWidget {
     children: [
       Semantics(
         header: true,
-        child: Text(
-          'etymon',
-          style: Tipografia.titulo.copyWith(color: cores.sobreCampo),
+        // Com texto ampliado, o nome diminui para caber em uma linha.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            'etymon',
+            style: Tipografia.titulo.copyWith(color: cores.sobreCampo),
+          ),
         ),
       ),
       const SizedBox(height: 12),
