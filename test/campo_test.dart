@@ -6,6 +6,18 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'apoio.dart';
 
+/// Como no Android 14 em diante: quanto maior a letra, menos ela cresce.
+class _EscalaAndroid extends TextScaler {
+  const _EscalaAndroid();
+
+  @override
+  double scale(double fontSize) =>
+      fontSize <= 20 ? fontSize * 2 : 40 + (fontSize - 20) * .9;
+
+  @override
+  double get textScaleFactor => 2;
+}
+
 void main() {
   setUpAll(carregarFontes);
 
@@ -32,7 +44,7 @@ void main() {
   }
 
   for (final (nome, campo, altura, topoTitulo) in [
-    ('abas', const CampoTitulo(titulo: 'Favoritos'), 164.0, 64.0),
+    ('abas', const CampoTitulo(titulo: 'Favoritos'), 192.0, 64.0),
     (
       'T3',
       const CampoTitulo(
@@ -42,10 +54,10 @@ void main() {
           child: SizedBox(height: 52),
         ),
       ),
-      236.0,
+      264.0,
       64.0,
     ),
-    ('T6', const CampoTitulo(titulo: 'Ajustes', comVoltar: true), 204.0, 103.0),
+    ('T6', const CampoTitulo(titulo: 'Ajustes', comVoltar: true), 236.0, 103.0),
   ]) {
     testWidgets('CampoTitulo tem as medidas da referência: $nome', (
       tester,
@@ -55,7 +67,7 @@ void main() {
       expect(area, Rect.fromLTWH(0, 0, 390, altura));
       final titulo = tester.getRect(find.byType(TituloCampo));
       expect(titulo.topLeft, Offset(24, topoTitulo));
-      expect(titulo.height, 52);
+      expect(titulo.height, 80);
       final faixa = tester.getRect(
         find.descendant(
           of: find.byType(CampoTitulo),
@@ -104,14 +116,47 @@ void main() {
     });
 
     testWidgets('"$titulo" não muda no tamanho normal', (tester) async {
-      await abrirCampo(tester, CampoTitulo(titulo: titulo));
-      expect(paragrafo(tester).text.style!.fontSize, 48);
+      await abrirCampo(
+        tester,
+        TituloCampo(titulo, longo: titulo.contains(' ')),
+      );
+      expect(
+        paragrafo(tester).text.style!.fontSize,
+        titulo.contains(' ') ? 56 : 76,
+      );
     });
   }
 
   testWidgets('título longo quebra entre palavras', (tester) async {
-    await abrirCampo(tester, const TituloCampo('Outras línguas europeias'));
-    expect(tester.getSize(find.byType(TituloCampo)).height, 104);
+    await abrirCampo(
+      tester,
+      const TituloCampo('Outras línguas europeias', longo: true),
+    );
+    expect(tester.getSize(find.byType(TituloCampo)).height, 116);
+  });
+
+  testWidgets('não parte a palavra com a ampliação do Android', (tester) async {
+    await abrirCampo(
+      tester,
+      Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: const _EscalaAndroid()),
+          child: const CampoTitulo(titulo: 'Categorias'),
+        ),
+      ),
+      tamanho: const Size(320, 568),
+    );
+    final titulo = tester.renderObject<RenderParagraph>(
+      find.text('Categorias'),
+    );
+    expect(
+      titulo.getBoxesForSelection(
+        const TextSelection(baseOffset: 0, extentOffset: 10),
+      ),
+      hasLength(1),
+    );
   });
 
   testWidgets('voltar tem 48 × 48, rótulo e fecha a tela', (tester) async {

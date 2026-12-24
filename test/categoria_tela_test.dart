@@ -46,13 +46,13 @@ void main() {
     final caneluras = naTela(find.byType(Caneluras));
     expect(tester.widget<Caneluras>(caneluras).figura, 'sentimentos');
     expect(tester.getRect(caneluras), const Rect.fromLTWH(0, 100, 390, 160));
-    expect(tester.getSize(naTela(find.byType(Campo))).height, 436);
+    expect(tester.getSize(naTela(find.byType(Campo))).height, 448);
   });
 
   testWidgets('tema com nome de uma linha tem campo menor', (tester) async {
     simularAreaDoSistema(tester);
     await abrirApp(tester, tela: CategoriaTela(categoria: categoria('mesa')));
-    expect(tester.getSize(naTela(find.byType(Campo))).height, 384);
+    expect(tester.getSize(naTela(find.byType(Campo))).height, 412);
   });
 
   testWidgets('origem: ícone, nome, quantidade, faixa na base e lista', (
@@ -70,10 +70,10 @@ void main() {
       ),
     );
     expect(tester.getSize(icone), const Size(40, 40));
-    expect(tester.getSize(naTela(find.byType(Campo))).height, 280);
+    expect(tester.getSize(naTela(find.byType(Campo))).height, 308);
     expect(
       tester.getRect(naTela(find.byType(Caneluras))),
-      const Rect.fromLTWH(0, 256, 390, 24),
+      const Rect.fromLTWH(0, 284, 390, 24),
     );
   });
 

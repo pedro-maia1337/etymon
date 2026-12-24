@@ -6,6 +6,26 @@ abstract final class Tipografia {
 
   static const titulo = TextStyle(
     fontFamily: garamond,
+    fontSize: 76,
+    height: 80 / 76,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -.015 * 76,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
+  /// Categorias de nome longo, em T8.
+  static const tituloLongo = TextStyle(
+    fontFamily: garamond,
+    fontSize: 56,
+    height: 58 / 56,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -.015 * 56,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
+  /// Nome do app em T1 e números de C9.
+  static const abertura = TextStyle(
+    fontFamily: garamond,
     fontSize: 48,
     height: 52 / 48,
     fontWeight: FontWeight.w400,
@@ -51,10 +71,11 @@ abstract final class Tipografia {
     leadingDistribution: TextLeadingDistribution.even,
   );
 
+  /// Cresce ou diminui até a largura do texto; ver PaginaPalavra.
   static const palavra = TextStyle(
     fontFamily: garamond,
     fontSize: 64,
-    height: 68 / 64,
+    height: 1.02,
     fontWeight: FontWeight.w400,
     letterSpacing: 0,
     leadingDistribution: TextLeadingDistribution.even,

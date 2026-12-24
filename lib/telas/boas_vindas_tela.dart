@@ -81,7 +81,7 @@ class _Apresentacao extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(
             'etymon',
-            style: Tipografia.titulo.copyWith(color: cores.sobreCampo),
+            style: Tipografia.abertura.copyWith(color: cores.sobreCampo),
           ),
         ),
       ),

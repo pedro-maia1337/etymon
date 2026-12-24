@@ -2,7 +2,7 @@
 
 Fonte única da verdade sobre o produto. Vale para design (Paper) e para código (Flutter).
 
-- **Versão:** 1.13, de 24 de dezembro de 2026
+- **Versão:** 1.14, de 24 de dezembro de 2026
 - **Nome do app:** etymon, sempre em minúsculas
 - **Conteúdo:** `palavras.json`, na mesma pasta deste arquivo
 - **Referência visual:** `design/referencia.html` (tema claro) e `design/referencia-escuro.html` (tema escuro), para abrir no navegador, cada uma com sua imagem `.png`
@@ -270,7 +270,7 @@ Detalhes de forma:
 
 ### Detalhes de forma dos demais componentes
 
-- **C1:** fixa na base da tela. Ativa em `verde`, com um interponto abaixo do nome; inativas em `textoSuave`
+- **C1:** fixa na base da tela. Ativa em `verde`, com um interponto abaixo do nome; inativas em `textoSuave`. Hoje é a exceção: no lugar do ícone, uma ficha de 52 × 32, cantos de 10, fundo `campo`, com a inicial da palavra do dia nas caneluras; o nome fica sempre em `verde`, e só o interponto mostra que está ativa
 - **C5:** cápsula de 52 de altura, fundo `texto`, conteúdo em `sobreVerde`. Fica à direita, metade sobre o campo verde e metade sobre a página. Ao rolar, para 16 acima de C1 (em T5, 16 acima da área do sistema). Favoritada: marcador cheio em `pastel` e nome "Favoritada". O fim da página tem 100 de folga para a cápsula não cobrir tema e origem
 - **C6:** palavra e data na mesma linha, data à direita; resumo abaixo; divisória no fim
 - **C7:** cápsula de 52 de altura, dentro do campo verde. Vazia: fundo `pastel` a 16%, texto "Buscar uma palavra" em `superficie`. Em foco ou preenchida: fundo `superficie`, ícone em `verde`, texto em `texto`. Limpar aparece só quando há texto
@@ -344,12 +344,13 @@ barra   = 62% da largura do sulco, no centro, cor pastel, recortada pela letra
 
 | Onde | Sulcos | Altura da faixa | Altura da letra |
 |---|---|---|---|
-| T2 e T5 | 55 | 274, a partir de 100 do topo | 262 |
+| T2 e T5 | 55 | 250, a partir de 100 do topo | 238 |
 | Abas com título, T6 e T8 de origem | 55 | 24 | não tem |
 | Bloco de tema | 35 (71 no primeiro) | 140 | figura em até 104 × 92 |
 | T8 de tema | 55 | 160, a partir de 100 do topo | figura em até 150 × 124 |
-| T4 vazio | 55 | 264, a partir de 140 do topo | marcador em até 150 × 168 |
+| T4 vazio | 55 | 264, a partir de 168 do topo | marcador em até 150 × 168 |
 | C11 | 33 | 54 | 38 |
+| Ficha de Hoje em C1 | 11, engrossados até 74% | 32 | 25 |
 | C12, faixa de 112 de largura | 27 | 76 | 54 |
 
 #### Figuras dos temas e ícones das origens
@@ -413,8 +414,10 @@ As duas foram testadas com todos os textos de `palavras.json`, inclusive letras 
 
 | Estilo | Fonte | Tamanho / linha | Peso | Uso |
 |---|---|---|---|---|
-| `palavra` | EB Garamond | 64 / 68 | 400 | Palavra em C3 |
-| `titulo` | EB Garamond | 48 / 52 | 400 | Título de T3, T4, T6, T7, T8 |
+| `palavra` | EB Garamond | de 64 a 108, linha de 1,02 | 400 | Palavra em C3: cresce até ocupar a largura |
+| `titulo` | EB Garamond | 76 / 80 | 400 | Título de T3, T4, T6, T7, T8 |
+| `tituloLongo` | EB Garamond | 56 / 58 | 400 | T8, em nomes com mais de 9 letras |
+| `abertura` | EB Garamond | 48 / 52 | 400 | Nome do app em T1, números de C9 |
 | `etimo` | EB Garamond | 32 / 38 | 400 | Étimo em C3 |
 | `resumo` | EB Garamond itálico | 22 / 30 | 400 | Resumo em C3 |
 | `item` | EB Garamond | 28 / 32 | 400 | Palavra em C6, título de C8 |
@@ -424,7 +427,8 @@ As duas foram testadas com todos os textos de `palavras.json`, inclusive letras 
 | `meta` | Commissioner | 14 / 20 | 400 | Classe, data, rótulos, quantidade |
 | `aba` | Commissioner | 12 / 16 | 500 | Nomes em C1 |
 
-- A palavra sempre em minúsculas, como no dicionário, e em uma só linha. A mais larga é "serendipidade", com cerca de 338 px nesse tamanho, dentro dos 342 disponíveis.
+- A palavra sempre em minúsculas, como no dicionário, e em uma só linha. A mais larga é "serendipidade", com cerca de 338 px no menor tamanho, dentro dos 342 disponíveis. O campo verde de T2 e T5 tem sempre 568 de altura.
+- Títulos com entreletra de −1,5%.
 - Texto alinhado à esquerda. Nada centralizado, exceto T1.
 - Rótulos em caixa normal, sem maiúsculas espaçadas.
 
@@ -439,7 +443,7 @@ As duas foram testadas com todos os textos de `palavras.json`, inclusive letras 
 
 ### 9.7 Ícones
 
-De linha, traço de 1,5 px, 24 × 24, cantos retos. Um conjunto só em todo o app. **[P]** Hoje: livro aberto; Léxico: pilha de folhas; Categorias: lista com marcadores; Favoritos: marcador de página. O marcador de página também é o ícone de favoritar, cheio quando ativo. Ajustes: dois controles deslizantes. Compartilhar: seta curva para a direita. Voltar: seta para a esquerda. Buscar: lupa. Limpar: xis.
+De linha, traço de 1,5 px, 24 × 24, cantos retos. Um conjunto só em todo o app. **[P]** Hoje: ficha com a inicial do dia (7); Léxico: pilha de folhas; Categorias: lista com marcadores; Favoritos: marcador de página. O marcador de página também é o ícone de favoritar, cheio quando ativo. Ajustes: dois controles deslizantes. Compartilhar: seta curva para a direita. Voltar: seta para a esquerda. Buscar: lupa. Limpar: xis.
 
 ### 9.8 Movimento
 
@@ -549,6 +553,7 @@ Pare ao fim de cada etapa e espere a aprovação.
 | D19 | Deslizar para os lados troca de aba (5) |
 | D20 | Ícone do app: "e" inscrito nas caneluras (9.9.1) |
 | D21 | Lançamento em 24 de dezembro de 2026 (3.1) |
+| D22 | Mais destaque para Hoje e para os títulos: palavra que ocupa a largura, ficha de Hoje em C1 e títulos em 76 (7, 9.2 e 9.5) |
 
 ### Propostas a confirmar
 

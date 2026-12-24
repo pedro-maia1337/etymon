@@ -55,7 +55,7 @@ class _Passo extends StatelessWidget {
               constraints: const BoxConstraints(minWidth: 32),
               child: Text(
                 '$numero',
-                style: Tipografia.titulo.copyWith(
+                style: Tipografia.abertura.copyWith(
                   height: 1,
                   color: cores.verde,
                 ),

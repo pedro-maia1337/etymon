@@ -23,6 +23,7 @@ class Caneluras extends StatelessWidget {
        alturaLetra = 0,
        areaFigura = Size.zero,
        centroX = null,
+       engrossado = .62,
        opacidadeFio = .55;
 
   /// Com a primeira letra de [palavra].
@@ -33,6 +34,7 @@ class Caneluras extends StatelessWidget {
     required this.altura,
     required this.alturaLetra,
     required this.cor,
+    this.engrossado = .62,
   }) : figura = null,
        areaFigura = Size.zero,
        centroX = null,
@@ -50,6 +52,7 @@ class Caneluras extends StatelessWidget {
     this.centroX,
   }) : palavra = null,
        alturaLetra = 0,
+       engrossado = .62,
        opacidadeFio = .32;
 
   final String? palavra;
@@ -60,6 +63,9 @@ class Caneluras extends StatelessWidget {
   final Size areaFigura;
   final double? centroX;
   final double opacidadeFio;
+
+  /// Parte do sulco preenchida pela forma. Em tamanho pequeno, precisa de mais.
+  final double engrossado;
   final Color cor;
 
   @override
@@ -103,7 +109,7 @@ class _CanelurasPainter extends CustomPainter {
       final inicio = borda(i);
       final fim = borda(i + 1);
       final centro = (inicio + fim) / 2;
-      final largura = (fim - inicio) * .62;
+      final largura = (fim - inicio) * dados.engrossado;
       canvas.drawLine(Offset(centro, 0), Offset(centro, size.height), fio);
       barras.addRect(
         Rect.fromLTWH(centro - largura / 2, 0, largura, size.height),
@@ -168,6 +174,7 @@ class _CanelurasPainter extends CustomPainter {
         a.alturaLetra != dados.alturaLetra ||
         a.areaFigura != dados.areaFigura ||
         a.centroX != dados.centroX ||
+        a.engrossado != dados.engrossado ||
         a.cor != dados.cor;
   }
 }
