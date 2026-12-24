@@ -457,7 +457,7 @@ Fundo `campo`, palavra em `sobreVerde`, resumo de C11 e classe em `pastel`. Em C
 
 Seguem o tema do celular, não o de T6. No Android, a área varia com a tela inicial: o desenho cresce por igual, e em C11 a sobra de altura vai para a faixa da letra. No seletor do Android, chamam-se "Widget pequeno" e "Widget médio"; no iOS, "Palavra do dia".
 
-### 9.9.1 Ícone do app [P]
+### 9.9.1 Ícone do app
 
 O "e" minúsculo de etymon, em EB Garamond, inscrito em 19 sulcos. Fundo `campo` e letra em `pastel`, as cores do tema claro, iguais nos dois temas. O Android também tem a versão de uma cor só, para os ícones temáticos.
 
@@ -546,6 +546,7 @@ Pare ao fim de cada etapa e espere a aprovação.
 | D17 | Tema escuro com campo próprio em verde profundo (9.4); T3 sem resultado, T6 com permissão negada e escolha de aparência (7) |
 | D18 | O app se chama "etymon", em minúsculas |
 | D19 | Deslizar para os lados troca de aba (5) |
+| D20 | Ícone do app: "e" inscrito nas caneluras (9.9.1) |
 
 ### Propostas a confirmar
 
@@ -558,7 +559,6 @@ Pare ao fim de cada etapa e espere a aprovação.
 | P5 | Paleta só de verdes (9.4) |
 | P6 | EB Garamond e Commissioner (9.5) |
 | P7 | Ícones das abas (9.7) |
-| P8 | Ícone do app: "e" inscrito nas caneluras (9.9.1) |
 
 ### Em aberto
 
