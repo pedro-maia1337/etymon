@@ -13,6 +13,8 @@ abstract final class Icones {
       'M4.75 19.25V16C4.75 12 7.5 9.25 11.5 9.25H19.25M14 4L19.25 9.25L14 14.5';
   static const buscar =
       'M15.25 15.25L20.25 20.25M10.5 4.25A6.25 6.25 0 1 0 10.5 16.75A6.25 6.25 0 1 0 10.5 4.25Z';
+  static const livro =
+      'M12 6.75V19.5M12 6.75L9.5 4.75H2.75V17.5H9.5L12 19.5L14.5 17.5H21.25V4.75H14.5Z';
   static const voltar = 'M20.25 12H4.25M10.75 5.5L4.25 12L10.75 18.5';
   static const seta = 'M3.75 12H19.75M13.25 5.5L19.75 12L13.25 18.5';
   static const visto = 'M4.75 12.5L9.75 17.5L19.25 7';

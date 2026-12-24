@@ -20,6 +20,16 @@ class Inscricao {
   /// Os sulcos engrossam da esquerda para a direita, com [t] de 0 a 1.
   static double revelar(double t, double x) =>
       Curves.easeOutCubic.transform(((t - x * .5) / .5).clamp(0.0, 1.0));
+
+  /// Passa por [letras], uma de cada vez, e para na última.
+  static Inscricao folhear(double t, List<String> letras) {
+    final i = math.min((t * letras.length).floor(), letras.length - 1);
+    final parte = t * letras.length - i;
+    final cheia = i == letras.length - 1
+        ? math.min(1.0, parte * 1.2)
+        : math.sin(math.pi * parte);
+    return Inscricao((_) => cheia, letra: letras[i]);
+  }
 }
 
 /// Caneluras (seção 9.2 da bíblia): sozinhas, com a letra inscrita ou com uma

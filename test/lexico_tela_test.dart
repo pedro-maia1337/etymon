@@ -110,7 +110,7 @@ void main() {
       InputDecoration decoracao() =>
           tester.widget<TextField>(_campo).decoration!;
 
-      expect(tester.getSize(_campo), const Size(342, 52));
+      expect(tester.getSize(_campo), const Size(280, 52));
       expect(decoracao().fillColor, cores.pastelNoCampo.withValues(alpha: .16));
       expect(decoracao().hintStyle!.color, cores.sobreCampo);
       expect(find.byTooltip('Limpar'), findsNothing);
@@ -122,7 +122,7 @@ void main() {
       expect(find.byTooltip('Limpar'), findsNothing);
 
       await _buscar(tester, 'fado');
-      expect(tester.getSize(_campo), const Size(342, 52));
+      expect(tester.getSize(_campo), const Size(280, 52));
       expect(tester.getSize(find.byTooltip('Limpar')), const Size(48, 48));
       await tester.tapAt(const Offset(200, 600));
       await tester.pumpAndSettle();

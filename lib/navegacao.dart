@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'dados/conteudo.dart';
 import 'dados/palavra.dart';
+import 'telas/acaso_tela.dart';
 import 'telas/ajustes_tela.dart';
 import 'telas/categoria_tela.dart';
 import 'telas/detalhe_tela.dart';
@@ -16,6 +17,10 @@ Future<void> _abrir(BuildContext context, Widget tela) =>
 /// T5
 Future<void> abrirDetalhe(BuildContext context, Palavra palavra) =>
     _abrir(context, DetalheTela(palavra: palavra));
+
+/// T5, com uma palavra sorteada.
+Future<void> abrirAcaso(BuildContext context) =>
+    _abrir(context, const AcasoTela());
 
 /// T6
 Future<void> abrirAjustes(BuildContext context) =>
