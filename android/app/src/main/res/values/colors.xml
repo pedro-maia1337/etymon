@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="campo">#3C5E47</color>
+    <!-- Sobre o campo, nos widgets. -->
+    <color name="sobre_campo">#F6F9F4</color>
+    <color name="pastel_no_campo">#D5E3D0</color>
+    <!-- Igual nos dois temas. -->
+    <color name="icone_fundo">#3C5E47</color>
 </resources>
