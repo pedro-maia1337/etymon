@@ -21,6 +21,10 @@ class Cores {
     required this.sobreBotaoNoCampo,
     required this.marcadorCheio,
     required this.veu,
+    required this.blocoEscuro,
+    required this.sobreBlocoEscuro,
+    required this.figuraBlocoEscuro,
+    required this.blocoClaro,
   });
 
   final Color fundo;
@@ -52,6 +56,13 @@ class Cores {
   /// Véu atrás das folhas.
   final Color veu;
 
+  /// Blocos de C13. O bloco verde usa as cores de [campo]; no claro, o nome
+  /// fica em [texto] e a figura em [verde].
+  final Color blocoEscuro;
+  final Color sobreBlocoEscuro;
+  final Color figuraBlocoEscuro;
+  final Color blocoClaro;
+
   static Cores de(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? escuro : claro;
 
@@ -74,6 +85,10 @@ class Cores {
     sobreBotaoNoCampo: Color(0xFF3C5E47),
     marcadorCheio: Color(0xFFD5E3D0),
     veu: Color(0x8F1E2B22),
+    blocoEscuro: Color(0xFF1E2B22),
+    sobreBlocoEscuro: Color(0xFFF6F9F4),
+    figuraBlocoEscuro: Color(0xFFD5E3D0),
+    blocoClaro: Color(0xFFD5E3D0),
   );
 
   static const escuro = Cores._(
@@ -95,5 +110,9 @@ class Cores {
     sobreBotaoNoCampo: Color(0xFF141C17),
     marcadorCheio: Color(0xFF3C5E47),
     veu: Color(0xAD080C09),
+    blocoEscuro: Color(0xFFA9C7AB),
+    sobreBlocoEscuro: Color(0xFF141C17),
+    figuraBlocoEscuro: Color(0xFF141C17),
+    blocoClaro: Color(0xFF1C2620),
   );
 }
