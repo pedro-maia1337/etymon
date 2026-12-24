@@ -39,8 +39,7 @@ void main() {
       tela: CategoriaTela(categoria: categoria('sentimentos')),
     );
     expect(naTela(find.text('Por dentro da gente')), findsOneWidget);
-    expect(naTela(find.text('4 palavras')), findsOneWidget);
-    expect(palavrasNaTela(tester), hasLength(4));
+    expect(naTela(find.text('30 palavras')), findsOneWidget);
     expect(palavrasNaTela(tester).first, 'saudade');
 
     final caneluras = naTela(find.byType(Caneluras));
@@ -61,8 +60,8 @@ void main() {
     simularAreaDoSistema(tester);
     await abrirApp(tester, tela: CategoriaTela(categoria: categoria('arabe')));
     expect(naTela(find.text('Árabe')), findsOneWidget);
-    expect(naTela(find.text('2 palavras')), findsOneWidget);
-    expect(palavrasNaTela(tester), ['cifra', 'café']);
+    expect(naTela(find.text('15 palavras')), findsOneWidget);
+    expect(palavrasNaTela(tester).take(2), ['cifra', 'café']);
 
     final icone = naTela(
       find.byWidgetPredicate(
@@ -78,8 +77,18 @@ void main() {
   });
 
   testWidgets('quantidade no singular', (tester) async {
+    // No conteúdo real, toda categoria já estreia com mais de uma.
+    final xicara = conteudo.palavras[20];
+    final estado = await criarEstado(
+      outroConteudo: Conteudo(
+        palavras: [xicara],
+        temas: conteudo.temas,
+        origens: conteudo.origens,
+      ),
+    );
     await abrirApp(
       tester,
+      estado: estado,
       tela: CategoriaTela(categoria: categoria('indigenas')),
     );
     expect(naTela(find.text('1 palavra')), findsOneWidget);
@@ -146,6 +155,7 @@ void main() {
         naTela(find.text(palavras.last.resumo)),
         200,
         scrollable: naTela(find.byType(Scrollable)).first,
+        maxScrolls: 500,
       );
       expect(tester.takeException(), isNull);
     });

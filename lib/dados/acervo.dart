@@ -12,7 +12,10 @@ class Acervo {
     : hoje = DateTime(agora.year, agora.month, agora.day),
       _posicao = posicaoHoje(agora, conteudo.palavras.length) {
     final total = conteudo.palavras.length;
-    final quantas = min(31 + diasDesdeLancamento(agora), total);
+    final quantas = min(
+      liberadasNoLancamento + diasDesdeLancamento(agora),
+      total,
+    );
     liberadas = [
       for (var i = 0; i < quantas; i++)
         conteudo.palavras[(_posicao - 1 - i) % total],

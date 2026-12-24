@@ -13,6 +13,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 final conteudo = Conteudo.ler(File('palavras.json').readAsStringSync());
 
+/// O conteúdo real sem uma das origens, para testar a categoria vazia.
+Conteudo semAfricanas() => Conteudo(
+  palavras: [
+    for (final p in conteudo.palavras)
+      if (p.grupoOrigem != 'africanas') p,
+  ],
+  temas: conteudo.temas,
+  origens: conteudo.origens,
+);
+
 /// Dia simulado da seção 10 da bíblia: a palavra do dia é saudade.
 final estreia = DateTime(2026, 12, 24, 10);
 
@@ -37,10 +47,11 @@ Future<EstadoApp> criarEstado({
   Map<String, Object> guardado = const {'boasVindasVistas': true},
   DateTime Function()? relogio,
   Notificacoes notificacoes = const SemNotificacoes(),
+  Conteudo? outroConteudo,
 }) async {
   SharedPreferences.setMockInitialValues(guardado);
   return EstadoApp(
-    conteudo: conteudo,
+    conteudo: outroConteudo ?? conteudo,
     preferencias: await SharedPreferences.getInstance(),
     notificacoes: notificacoes,
     relogio: relogio ?? () => estreia,
