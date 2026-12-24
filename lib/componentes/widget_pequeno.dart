@@ -28,7 +28,7 @@ class WidgetPequeno extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Caneluras(
+            Caneluras.letra(
               palavra: palavra.palavra,
               sulcos: 33,
               altura: 54,

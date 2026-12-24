@@ -1,0 +1,338 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../dados/conteudo.dart';
+import '../dados/formatos.dart';
+import '../dados/palavra.dart';
+import '../design/cores.dart';
+import '../design/desenhos.dart';
+import '../design/tipografia.dart';
+import '../estado/estado_app.dart';
+import '../navegacao.dart';
+import '../servicos/compartilhar.dart';
+import 'campo.dart';
+import 'caneluras.dart';
+import 'icone.dart';
+
+/// O que T2 e T5 têm em comum: campo verde com a letra inscrita, C3 e C5.
+class PaginaPalavra extends StatefulWidget {
+  const PaginaPalavra({super.key, required this.palavra, required this.barra});
+
+  final Palavra palavra;
+
+  /// Primeira linha do campo, com 48 de altura ou mais.
+  final Widget barra;
+
+  @override
+  State<PaginaPalavra> createState() => _PaginaPalavraState();
+}
+
+class _PaginaPalavraState extends State<PaginaPalavra> {
+  final _rolagem = ScrollController();
+  final _campo = GlobalKey();
+  double? _alturaCampo;
+
+  static const _alturaAcoes = 52.0;
+
+  @override
+  void dispose() {
+    _rolagem.dispose();
+    super.dispose();
+  }
+
+  void _medirCampo() {
+    if (!mounted) return;
+    final altura = _campo.currentContext?.size?.height;
+    if (altura != _alturaCampo) setState(() => _alturaCampo = altura);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _medirCampo());
+    final alturaCampo = _alturaCampo ?? MediaQuery.paddingOf(context).top + 505;
+    final base = MediaQuery.paddingOf(context).bottom + 16;
+    return LayoutBuilder(
+      builder: (context, limites) {
+        final fixa = limites.maxHeight - base - _alturaAcoes;
+        final inicial = math.min(alturaCampo - _alturaAcoes / 2, fixa);
+        return Stack(
+          children: [
+            SingleChildScrollView(
+              controller: _rolagem,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  KeyedSubtree(
+                    key: _campo,
+                    child: _CampoPalavra(
+                      palavra: widget.palavra,
+                      barra: widget.barra,
+                    ),
+                  ),
+                  _Corpo(palavra: widget.palavra),
+                  // Folga para C5 não cobrir tema e origem.
+                  SizedBox(height: 100 + MediaQuery.paddingOf(context).bottom),
+                ],
+              ),
+            ),
+            // C5 sai da borda do campo e para perto da base, junto com o dedo.
+            AnimatedBuilder(
+              animation: _rolagem,
+              builder: (context, child) {
+                final rolado = _rolagem.hasClients ? _rolagem.offset : 0.0;
+                final parte = (rolado / 160).clamp(0.0, 1.0);
+                return Positioned(
+                  right: 24,
+                  top: inicial + (fixa - inicial) * parte,
+                  child: child!,
+                );
+              },
+              child: AcoesPalavra(palavra: widget.palavra),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Itens 1 a 3 de C3, no campo verde.
+class _CampoPalavra extends StatelessWidget {
+  const _CampoPalavra({required this.palavra, required this.barra});
+
+  final Palavra palavra;
+  final Widget barra;
+
+  @override
+  Widget build(BuildContext context) {
+    final cores = Cores.de(context);
+    return Campo(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          barra,
+          const SizedBox(height: 5),
+          Caneluras.letra(
+            palavra: palavra.palavra,
+            sulcos: 55,
+            altura: 274,
+            alturaLetra: 262,
+            cor: cores.pastelNoCampo,
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 40),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  romano(palavra.id),
+                  semanticsLabel: '${palavra.id}',
+                  style: Tipografia.leitura.copyWith(
+                    color: cores.pastelNoCampo,
+                  ),
+                ),
+                Semantics(
+                  header: true,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      palavra.palavra,
+                      maxLines: 1,
+                      style: Tipografia.palavra.copyWith(
+                        color: cores.sobreCampo,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  palavra.classe,
+                  style: Tipografia.meta.copyWith(color: cores.pastelNoCampo),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Itens 4 a 9 de C3.
+class _Corpo extends StatelessWidget {
+  const _Corpo({required this.palavra});
+
+  final Palavra palavra;
+
+  @override
+  Widget build(BuildContext context) {
+    final cores = Cores.de(context);
+    final acervo = Escopo.de(context).acervo;
+    final leitura = Tipografia.leitura.copyWith(color: cores.texto);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 48, 24, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 24,
+        children: [
+          Text(
+            palavra.resumo,
+            style: Tipografia.resumo.copyWith(color: cores.texto),
+          ),
+          Text(palavra.significado, style: leitura),
+          if (palavra.etimo case final etimo?)
+            Text(etimo, style: Tipografia.etimo.copyWith(color: cores.verde)),
+          Text(palavra.historia, style: leitura),
+          if (palavra.relacionadas.isNotEmpty)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 4,
+              children: [
+                Text(
+                  'Relacionadas',
+                  style: Tipografia.meta.copyWith(color: cores.textoSuave),
+                ),
+                _Separados(
+                  itens: [
+                    for (final r in palavra.relacionadas)
+                      Text(r, style: leitura),
+                  ],
+                ),
+              ],
+            ),
+          _Separados(
+            itens: [
+              _LinkCategoria(acervo.temaDe(palavra)),
+              _LinkCategoria(acervo.origemDe(palavra)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Itens na mesma linha, com um interponto entre eles.
+class _Separados extends StatelessWidget {
+  const _Separados({required this.itens});
+
+  final List<Widget> itens;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 10,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      for (final (i, item) in itens.indexed) ...[
+        if (i > 0) Interponto(cor: Cores.de(context).controle),
+        item,
+      ],
+    ],
+  );
+}
+
+class _LinkCategoria extends StatelessWidget {
+  const _LinkCategoria(this.categoria);
+
+  final Categoria categoria;
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    style: TextButton.styleFrom(
+      minimumSize: const Size(48, 48),
+      padding: EdgeInsets.zero,
+      foregroundColor: Cores.de(context).verde,
+      textStyle: Tipografia.botao,
+      shape: const RoundedRectangleBorder(),
+    ),
+    onPressed: () => abrirCategoria(context, categoria),
+    child: Text(categoria.nome),
+  );
+}
+
+/// C5 Ações: favoritar e compartilhar.
+class AcoesPalavra extends StatelessWidget {
+  const AcoesPalavra({super.key, required this.palavra});
+
+  final Palavra palavra;
+
+  @override
+  Widget build(BuildContext context) {
+    final cores = Cores.de(context);
+    final estado = Escopo.de(context);
+    final favorita = estado.ehFavorita(palavra);
+    final semMovimento = MediaQuery.disableAnimationsOf(context);
+    return Material(
+      color: cores.texto,
+      shape: const StadiumBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.5,
+        child: SizedBox(
+          height: 52,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Semantics(
+                button: true,
+                toggled: favorita,
+                child: InkWell(
+                  onTap: () => estado.alternarFavorita(palavra),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    child: Row(
+                      spacing: 10,
+                      children: [
+                        TweenAnimationBuilder(
+                          tween: Tween(end: favorita ? 1.0 : 0.0),
+                          duration: Duration(
+                            milliseconds: semMovimento ? 0 : 150,
+                          ),
+                          builder: (context, cheio, _) => Stack(
+                            children: [
+                              Icone(Icones.favoritos, cor: cores.sobreVerde),
+                              Opacity(
+                                opacity: cheio,
+                                child: Icone(
+                                  Icones.favoritos,
+                                  cor: cores.marcadorCheio,
+                                  cheio: true,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          favorita ? 'Favoritada' : 'Favoritar',
+                          style: Tipografia.botao.copyWith(
+                            color: cores.sobreVerde,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Container(width: 1, height: 20, color: cores.controle),
+              Tooltip(
+                message: 'Compartilhar',
+                child: InkWell(
+                  onTap: () => compartilhar(palavra),
+                  child: SizedBox(
+                    width: 58,
+                    height: 52,
+                    child: Center(
+                      child: Icone(Icones.compartilhar, cor: cores.sobreVerde),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

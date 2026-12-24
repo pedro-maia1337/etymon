@@ -19,6 +19,8 @@ class Cores {
     required this.quadroIcone,
     required this.botaoNoCampo,
     required this.sobreBotaoNoCampo,
+    required this.marcadorCheio,
+    required this.veu,
   });
 
   final Color fundo;
@@ -44,6 +46,12 @@ class Cores {
   final Color botaoNoCampo;
   final Color sobreBotaoNoCampo;
 
+  /// C5, quando favoritada.
+  final Color marcadorCheio;
+
+  /// Véu atrás das folhas.
+  final Color veu;
+
   static Cores de(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? escuro : claro;
 
@@ -64,6 +72,8 @@ class Cores {
     quadroIcone: Color(0xFFEAF1E7),
     botaoNoCampo: Color(0xFFF6F9F4),
     sobreBotaoNoCampo: Color(0xFF3C5E47),
+    marcadorCheio: Color(0xFFD5E3D0),
+    veu: Color(0x8F1E2B22),
   );
 
   static const escuro = Cores._(
@@ -83,5 +93,7 @@ class Cores {
     quadroIcone: Color(0xFF29372E),
     botaoNoCampo: Color(0xFFE6EDE4),
     sobreBotaoNoCampo: Color(0xFF141C17),
+    marcadorCheio: Color(0xFF3C5E47),
+    veu: Color(0xAD080C09),
   );
 }

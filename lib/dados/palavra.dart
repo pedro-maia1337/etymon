@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 /// Uma palavra de `palavras.json` (seção 4 da bíblia), só com o que o app usa.
 class Palavra {
   const Palavra({
@@ -39,12 +37,4 @@ class Palavra {
   final String resumo;
   final String historia;
   final List<String> relacionadas;
-}
-
-List<Palavra> lerPalavras(String conteudo) {
-  final raiz = jsonDecode(conteudo) as Map<String, dynamic>;
-  return [
-    for (final p in raiz['palavras'] as List)
-      Palavra.deJson(p as Map<String, dynamic>),
-  ];
 }

@@ -1,29 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../componentes/guia_widget.dart';
 import '../componentes/widget_pequeno.dart';
 import '../dados/palavra.dart';
 import '../design/cores.dart';
 import '../design/tipografia.dart';
+import '../estado/estado_app.dart';
 
 /// T1 Boas-vindas.
 class BoasVindasTela extends StatelessWidget {
-  const BoasVindasTela({
-    super.key,
-    required this.palavraDoDia,
-    this.aoAdicionarWidget,
-    this.aoPular,
-  });
-
-  final Palavra palavraDoDia;
-
-  // Os destinos (guia C9 e T2) ainda não existem; por ora, nada acontece.
-  final VoidCallback? aoAdicionarWidget;
-  final VoidCallback? aoPular;
+  const BoasVindasTela({super.key});
 
   @override
   Widget build(BuildContext context) {
     final cores = Cores.de(context);
+    final estado = Escopo.de(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(
         statusBarColor: Colors.transparent,
@@ -46,12 +38,14 @@ class BoasVindasTela extends StatelessWidget {
                       _Apresentacao(cores: cores),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 24),
-                        child: _PreviaWidget(palavra: palavraDoDia),
+                        child: _PreviaWidget(
+                          palavra: estado.acervo.palavraDoDia,
+                        ),
                       ),
                       _Acoes(
                         cores: cores,
-                        aoAdicionarWidget: aoAdicionarWidget,
-                        aoPular: aoPular,
+                        aoAdicionarWidget: () => abrirGuiaWidget(context),
+                        aoPular: estado.concluirBoasVindas,
                       ),
                     ],
                   ),
@@ -137,8 +131,8 @@ class _Acoes extends StatelessWidget {
   });
 
   final Cores cores;
-  final VoidCallback? aoAdicionarWidget;
-  final VoidCallback? aoPular;
+  final VoidCallback aoAdicionarWidget;
+  final VoidCallback aoPular;
 
   @override
   Widget build(BuildContext context) {
@@ -154,12 +148,12 @@ class _Acoes extends StatelessWidget {
       children: [
         TextButton(
           style: estilo(cores.sobreBotaoNoCampo, cores.botaoNoCampo),
-          onPressed: aoAdicionarWidget ?? () {},
+          onPressed: aoAdicionarWidget,
           child: const Text('Adicionar widget'),
         ),
         TextButton(
           style: estilo(cores.sobreCampo),
-          onPressed: aoPular ?? () {},
+          onPressed: aoPular,
           child: const Text('Agora não'),
         ),
       ],

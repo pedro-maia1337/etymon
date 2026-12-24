@@ -6,10 +6,13 @@ plugins {
 
 android {
     namespace = "io.github.pedromaia1337.etymon"
-    compileSdk = flutter.compileSdkVersion
+    // O pacote de notificações exige 37, acima do padrão do Flutter.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // Exigido pelas notificações programadas.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -41,4 +44,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
