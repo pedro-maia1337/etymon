@@ -61,6 +61,19 @@ void main() {
     }),
   );
 
+  testWidgets('com o pedido do sistema, não abre o guia', (tester) async {
+    final estado = await abrirApp(
+      tester,
+      estado: await criarEstado(guardado: {}),
+      pedidoWidget: true,
+    );
+    await tester.tap(find.text('Adicionar widget'));
+    await tester.pumpAndSettle();
+    expect(find.text('Como adicionar o widget'), findsNothing);
+    expect(find.byType(Casca), findsOneWidget);
+    expect(estado.boasVindasVistas, isTrue);
+  });
+
   testWidgets('segue o tema do sistema', (tester) async {
     await abrirApp(
       tester,

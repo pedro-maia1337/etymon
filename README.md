@@ -22,3 +22,5 @@ flutter test
 | `lib/dados` | Leitura das palavras e regra da palavra do dia |
 | `lib/componentes` | Peças reutilizadas nas telas (C1 a C13) |
 | `lib/telas` | Uma tela por arquivo (T1 a T8) |
+| `android/app/src/main/kotlin` | Widgets do Android (C11 e C12), em Jetpack Glance |
+| `ios/EtymonWidget` | Widgets do iOS, em WidgetKit |

@@ -2,11 +2,12 @@
 
 Fonte única da verdade sobre o produto. Vale para design (Paper) e para código (Flutter).
 
-- **Versão:** 1.11, de 24 de dezembro de 2026
+- **Versão:** 1.12, de 24 de dezembro de 2026
 - **Nome do app:** etymon, sempre em minúsculas
 - **Conteúdo:** `palavras.json`, na mesma pasta deste arquivo
 - **Referência visual:** `design/referencia.html` (tema claro) e `design/referencia-escuro.html` (tema escuro), para abrir no navegador, cada uma com sua imagem `.png`
 - **Desenhos das categorias:** `design/icones/temas` e `design/icones/origens`, em SVG, com o `id` da categoria no nome. O marcador de T4 vazio é `design/icones/marcador.svg`
+- **Ícone do app:** `design/icones/app.svg` e `app.png`
 
 ## 0. Como usar este documento (leia primeiro, Claude Code)
 
@@ -164,7 +165,7 @@ flowchart TD
   T5 -.toque em tema ou origem.-> T8
 ```
 
-- **Abas (C1), nesta ordem:** Hoje, Léxico, Categorias, Favoritos. Qualquer aba leva a qualquer outra.
+- **Abas (C1), nesta ordem:** Hoje, Léxico, Categorias, Favoritos. Qualquer aba leva a qualquer outra pelo toque em C1. Deslizar para os lados passa à aba vizinha e para nas pontas.
 - **C1 aparece em** T2, T3, T4 e T7. **Não aparece em** T1, T5, T6 e T8, que têm botão de voltar (exceto T1).
 - Ao voltar, a lista mantém a posição e a busca.
 
@@ -454,6 +455,12 @@ De linha, traço de 1,5 px, 24 × 24, cantos retos. Um conjunto só em todo o ap
 
 Fundo `campo`, palavra em `sobreVerde`, resumo de C11 e classe em `pastel`. Em C12, a classe usa `meta`. O widget inteiro é uma única área de toque, que abre T2.
 
+Seguem o tema do celular, não o de T6. No Android, a área varia com a tela inicial: o desenho cresce por igual, e em C11 a sobra de altura vai para a faixa da letra. No seletor do Android, chamam-se "Widget pequeno" e "Widget médio"; no iOS, "Palavra do dia".
+
+### 9.9.1 Ícone do app [P]
+
+O "e" minúsculo de etymon, em EB Garamond, inscrito em 19 sulcos. Fundo `campo` e letra em `pastel`, as cores do tema claro, iguais nos dois temas. O Android também tem a versão de uma cor só, para os ícones temáticos.
+
 ### 9.10 Acessibilidade
 
 - Texto do sistema ampliado até 200% sem cortar conteúdo; a palavra pode diminuir para caber
@@ -538,6 +545,7 @@ Pare ao fim de cada etapa e espere a aprovação.
 | D16 | A pessoa não escolhe o horário da notificação; o app segue o relógio e o fuso do celular (T6 e F7). O aviso sai às 8:00 |
 | D17 | Tema escuro com campo próprio em verde profundo (9.4); T3 sem resultado, T6 com permissão negada e escolha de aparência (7) |
 | D18 | O app se chama "etymon", em minúsculas |
+| D19 | Deslizar para os lados troca de aba (5) |
 
 ### Propostas a confirmar
 
@@ -550,9 +558,9 @@ Pare ao fim de cada etapa e espere a aprovação.
 | P5 | Paleta só de verdes (9.4) |
 | P6 | EB Garamond e Commissioner (9.5) |
 | P7 | Ícones das abas (9.7) |
+| P8 | Ícone do app: "e" inscrito nas caneluras (9.9.1) |
 
 ### Em aberto
 
-- Ícone do app
 - Data de lançamento
 - Seis palavras ainda não confirmadas, nas posições 360 a 365: segunda-feira, capivara, desejo, parabéns, peru e maçã

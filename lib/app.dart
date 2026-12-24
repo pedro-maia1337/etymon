@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'design/cores.dart';
 import 'estado/estado_app.dart';
 import 'navegacao.dart';
+import 'servicos/widget_inicial.dart';
 import 'telas/boas_vindas_tela.dart';
 import 'telas/casca.dart';
 
@@ -27,6 +28,7 @@ class _EtymonAppState extends State<EtymonApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _esperarMeiaNoite();
+    ouvirWidget(_abrirHoje);
     widget.estado.notificacoes
         .iniciar(aoTocar: _abrirHoje)
         .then((_) => widget.estado.renovarNotificacoes());
@@ -58,7 +60,7 @@ class _EtymonAppState extends State<EtymonApp> with WidgetsBindingObserver {
     });
   }
 
-  /// O toque na notificação abre T2, de onde a pessoa estiver.
+  /// O toque na notificação ou no widget abre T2, de onde a pessoa estiver.
   void _abrirHoje() {
     navegador.currentState?.popUntil((rota) => rota.isFirst);
     widget.estado.irPara(Aba.hoje);
