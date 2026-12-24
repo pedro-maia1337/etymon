@@ -231,6 +231,16 @@ void main() {
     expect(tester.widget<TextField>(_campo).controller!.text, 'a');
   });
 
+  testWidgets('o verde continua atrás da barra de status ao rolar', (
+    tester,
+  ) async {
+    tester.view.padding = const FakeViewPadding(top: 24);
+    await _abrir(tester, tamanho: const Size(320, 568), escalaTexto: 2);
+    _posicao(tester).jumpTo(600);
+    await tester.pumpAndSettle();
+    expect(await corNoAlto(tester), Cores.claro.campo);
+  });
+
   testWidgets('leitor de tela: campo com nome e toques de 48', (tester) async {
     final semantica = tester.ensureSemantics();
     await _abrir(tester);

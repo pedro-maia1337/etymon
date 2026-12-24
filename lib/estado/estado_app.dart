@@ -127,12 +127,20 @@ class EstadoApp extends ChangeNotifier {
 
   /// Renova os avisos dos próximos dias; ver [Notificacoes.reprogramar].
   Future<void> renovarNotificacoes() async {
-    if (!_notificacaoLigada) return;
+    if (!_notificacaoLigada) return _conferirBloqueio();
     final permitida = await notificacoes.reprogramar(acervo);
     // A pessoa pode ter desligado a chave durante a espera.
     if (!permitida && _notificacaoLigada) {
       _guardarNotificacao(ligada: false, bloqueada: true);
     }
+  }
+
+  /// Se a pessoa liberou os avisos nos ajustes do celular, o texto de bloqueio
+  /// deixa de valer. A chave continua desligada até ela a ligar.
+  Future<void> _conferirBloqueio() async {
+    if (!_notificacaoBloqueada || !await notificacoes.permitida()) return;
+    _notificacaoBloqueada = false;
+    notifyListeners();
   }
 
   void _guardarNotificacao({required bool ligada, required bool bloqueada}) {

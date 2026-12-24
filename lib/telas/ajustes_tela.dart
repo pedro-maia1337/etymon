@@ -28,48 +28,53 @@ class AjustesTela extends StatelessWidget {
     final cores = Cores.de(context);
     final estado = Escopo.de(context);
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const CampoTitulo(titulo: 'Ajustes', comVoltar: true),
-            const SizedBox(height: 12),
-            LinhaAjuste.valor(
-              nome: 'Aparência',
-              valor: _temas[estado.modoTema]!,
-              aoTocar: () => mostrarFolha<void>(
-                context,
-                titulo: 'Aparência',
-                conteudo: (_) => const _EscolhaAparencia(),
+      body: VerdeNoAlto(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const CampoTitulo(titulo: 'Ajustes', comVoltar: true),
+              const SizedBox(height: 12),
+              LinhaAjuste.valor(
+                nome: 'Aparência',
+                valor: _temas[estado.modoTema]!,
+                aoTocar: () => mostrarFolha<void>(
+                  context,
+                  titulo: 'Aparência',
+                  conteudo: (_) => const _EscolhaAparencia(),
+                ),
               ),
-            ),
-            LinhaAjuste.chave(
-              nome: 'Notificação diária',
-              ligada: estado.notificacaoLigada,
-              aoTocar: () =>
-                  estado.definirNotificacao(!estado.notificacaoLigada),
-            ),
-            if (estado.notificacaoBloqueada)
-              _AvisoBloqueio(
-                aoAbrirAjustes: estado.notificacoes.abrirAjustesDoSistema,
+              LinhaAjuste.chave(
+                nome: 'Notificação diária',
+                ligada: estado.notificacaoLigada,
+                aoTocar: () =>
+                    estado.definirNotificacao(!estado.notificacaoLigada),
               ),
-            const _Rotulo('Widget'),
-            LinhaAjuste.link(
-              nome: 'Como adicionar o widget',
-              aoTocar: () => abrirGuiaWidget(context),
-            ),
-            const _Rotulo('Sobre'),
-            const LinhaAjuste.valor(nome: 'Versão', valor: versaoApp),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              child: Text(
-                'Etimologias conferidas com o Wiktionary (CC BY-SA) e o '
-                'Online Etymology Dictionary.',
-                style: Tipografia.meta.copyWith(color: cores.textoSuave),
+              if (estado.notificacaoBloqueada)
+                _AvisoBloqueio(
+                  aoAbrirAjustes: estado.notificacoes.abrirAjustesDoSistema,
+                ),
+              const _Rotulo('Widget'),
+              LinhaAjuste.link(
+                nome: 'Como adicionar o widget',
+                aoTocar: () => abrirGuiaWidget(context),
               ),
-            ),
-            SizedBox(height: MediaQuery.paddingOf(context).bottom),
-          ],
+              const _Rotulo('Sobre'),
+              const LinhaAjuste.valor(nome: 'Versão', valor: versaoApp),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 16,
+                ),
+                child: Text(
+                  'Etimologias conferidas com o Wiktionary (CC BY-SA) e o '
+                  'Online Etymology Dictionary.',
+                  style: Tipografia.meta.copyWith(color: cores.textoSuave),
+                ),
+              ),
+              SizedBox(height: MediaQuery.paddingOf(context).bottom),
+            ],
+          ),
         ),
       ),
     );

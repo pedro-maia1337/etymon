@@ -25,6 +25,9 @@ class _Falsas extends SemNotificacoes {
   Future<bool> reprogramar(Acervo acervo) async => permite;
 
   @override
+  Future<bool> permitida() async => permite;
+
+  @override
   Future<void> abrirAjustesDoSistema() async => ajustesAbertos++;
 }
 
@@ -141,6 +144,33 @@ void main() {
     expect(find.text(_bloqueio), findsNothing);
   });
 
+  testWidgets('permissão dada nos ajustes do celular: o aviso some na volta', (
+    tester,
+  ) async {
+    final falsas = _Falsas()..permite = false;
+    final estado = await abrirApp(
+      tester,
+      estado: await criarEstado(notificacoes: falsas),
+      tela: const AjustesTela(),
+    );
+    Future<void> irEVoltar() async {
+      tester.binding
+        ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+        ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.text('Notificação diária'));
+    await tester.pumpAndSettle();
+    await irEVoltar();
+    expect(find.text(_bloqueio), findsOneWidget);
+
+    falsas.permite = true;
+    await irEVoltar();
+    expect(find.text(_bloqueio), findsNothing);
+    expect(estado.notificacaoLigada, isFalse);
+  });
+
   testWidgets('permissão retirada depois: a chave volta para desligada', (
     tester,
   ) async {
@@ -200,6 +230,21 @@ void main() {
       tester.getRect(find.textContaining('Etimologias')).bottom,
       lessThanOrEqualTo(568),
     );
+  });
+
+  testWidgets('o verde continua atrás da barra de status ao rolar', (
+    tester,
+  ) async {
+    tester.view.padding = const FakeViewPadding(top: 24);
+    await abrirApp(
+      tester,
+      tela: const AjustesTela(),
+      tamanho: const Size(320, 568),
+      escalaTexto: 2,
+    );
+    await tester.dragFrom(const Offset(160, 500), const Offset(0, -450));
+    await tester.pumpAndSettle();
+    expect(await corNoAlto(tester), Cores.claro.campo);
   });
 
   group('folha mais alta que a tela', () {

@@ -79,7 +79,7 @@ class _LexicoTelaState extends State<LexicoTela> {
       ],
     );
 
-    if (!altoFixo) return lista;
+    if (!altoFixo) return VerdeNoAlto(child: lista);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -103,6 +103,17 @@ class NotificacoesLocais implements Notificacoes {
   });
 
   @override
+  Future<bool> permitida() => _naFila(() async {
+    try {
+      await _preparar();
+      return await _temPermissao();
+    } catch (erro) {
+      debugPrint('Permissão não consultada: $erro');
+      return false;
+    }
+  });
+
+  @override
   Future<void> abrirAjustesDoSistema() =>
       AppSettings.openAppSettings(type: AppSettingsType.notification);
 

@@ -75,6 +75,23 @@ Future<EstadoApp> abrirApp(
   return usado;
 }
 
+/// Cor pintada atrás da barra de status, perto do canto esquerdo.
+Future<Color> corNoAlto(WidgetTester tester) async {
+  final raiz = find.byType(MaterialApp).evaluate().single;
+  final bytes = await tester.runAsync(() async {
+    final imagem = await captureImage(raiz);
+    return (await imagem.toByteData())!;
+  });
+  final largura = tester.view.physicalSize.width.toInt();
+  final i = (10 * largura + 4) * 4;
+  return Color.fromARGB(
+    bytes!.getUint8(i + 3),
+    bytes.getUint8(i),
+    bytes.getUint8(i + 1),
+    bytes.getUint8(i + 2),
+  );
+}
+
 /// Salva o que está na tela em `build/telas/[nome].png`, para conferir com a
 /// referência visual. Não é um teste.
 Future<void> fotografar(WidgetTester tester, String nome) async {

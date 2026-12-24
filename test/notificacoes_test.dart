@@ -156,6 +156,9 @@ void main() {
       celular.permite = false;
       expect(await servico.ligar(acervo), isFalse);
       expect(await servico.reprogramar(acervo), isFalse);
+      expect(await servico.permitida(), isFalse);
+      celular.permite = true;
+      expect(await servico.permitida(), isTrue);
       expect(celular.programados, isEmpty);
     });
 

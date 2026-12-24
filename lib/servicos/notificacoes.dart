@@ -16,6 +16,9 @@ abstract interface class Notificacoes {
 
   Future<void> desligar();
 
+  /// Se o celular permite avisos agora. Não pede nada à pessoa.
+  Future<bool> permitida();
+
   Future<void> abrirAjustesDoSistema();
 }
 
@@ -34,6 +37,9 @@ class SemNotificacoes implements Notificacoes {
 
   @override
   Future<void> desligar() async {}
+
+  @override
+  Future<bool> permitida() async => true;
 
   @override
   Future<void> abrirAjustesDoSistema() async {}

@@ -25,6 +25,28 @@ class Campo extends StatelessWidget {
   );
 }
 
+/// Mantém o verde atrás da barra de status, que tem ícones claros, quando o
+/// campo rola junto com [child].
+class VerdeNoAlto extends StatelessWidget {
+  const VerdeNoAlto({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      child,
+      Positioned(
+        top: 0,
+        left: 0,
+        right: 0,
+        height: MediaQuery.paddingOf(context).top,
+        child: ColoredBox(color: Cores.de(context).campo),
+      ),
+    ],
+  );
+}
+
 /// Campo com título e a faixa de caneluras (T3, T4, T6 e T7).
 class CampoTitulo extends StatelessWidget {
   const CampoTitulo({
