@@ -23,6 +23,16 @@ abstract final class Tipografia {
     leadingDistribution: TextLeadingDistribution.even,
   );
 
+  /// Origens de nome mais longo, em T10.
+  static const tituloMenor = TextStyle(
+    fontFamily: garamond,
+    fontSize: 40,
+    height: 44 / 40,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -.015 * 40,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
   /// Nome do app em T1 e números de C9.
   static const abertura = TextStyle(
     fontFamily: garamond,
@@ -95,6 +105,25 @@ abstract final class Tipografia {
     fontStyle: FontStyle.italic,
     fontSize: 22,
     height: 30 / 22,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
+  /// Palavras de T9: as liberadas e as só citadas.
+  static const ramo = TextStyle(
+    fontFamily: garamond,
+    fontSize: 34,
+    height: 38 / 34,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
+  static const ramoCitado = TextStyle(
+    fontFamily: garamond,
+    fontSize: 24,
+    height: 30 / 24,
     fontWeight: FontWeight.w400,
     letterSpacing: 0,
     leadingDistribution: TextLeadingDistribution.even,

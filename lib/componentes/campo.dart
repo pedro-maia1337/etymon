@@ -89,17 +89,30 @@ class CampoTitulo extends StatelessWidget {
 /// Título de tela sobre o campo verde, lido como cabeçalho. Quebra entre
 /// palavras e, com o texto ampliado, diminui para não partir nenhuma.
 class TituloCampo extends StatelessWidget {
-  const TituloCampo(this.texto, {super.key, this.longo = false});
+  const TituloCampo(
+    this.texto, {
+    super.key,
+    this.longo = false,
+    this.menor = false,
+  });
 
   final String texto;
 
   /// Em tamanho menor, para nomes de várias palavras.
   final bool longo;
 
+  /// Ainda menor, para dividir a tela com o mapa. Vale mais que [longo].
+  final bool menor;
+
   @override
   Widget build(BuildContext context) {
-    final estilo = (longo ? Tipografia.tituloLongo : Tipografia.titulo)
-        .copyWith(color: Cores.de(context).sobreCampo);
+    final estilo =
+        (menor
+                ? Tipografia.tituloMenor
+                : longo
+                ? Tipografia.tituloLongo
+                : Tipografia.titulo)
+            .copyWith(color: Cores.de(context).sobreCampo);
     // A escala vira tamanho aqui: a do Android amplia menos as letras grandes,
     // e aplicada depois da redução daria um título largo demais.
     final escala =

@@ -2,10 +2,10 @@
 
 Fonte única da verdade sobre o produto. Vale para design (Paper) e para código (Flutter).
 
-- **Versão:** 1.15, de 24 de dezembro de 2026
+- **Versão:** 1.16, de 24 de dezembro de 2026
 - **Nome do app:** etymon, sempre em minúsculas
 - **Conteúdo:** `palavras.json`, na mesma pasta deste arquivo
-- **Referência visual:** `design/referencia.html` (tema claro) e `design/referencia-escuro.html` (tema escuro), para abrir no navegador, cada uma com sua imagem `.png`
+- **Referência visual:** `design/referencia.html` (tema claro) e `design/referencia-escuro.html` (tema escuro), para abrir no navegador, cada uma com sua imagem `.png`. As telas de F10 a F14 estão em `design/novidades.html`, nos dois temas
 - **Desenhos das categorias:** `design/icones/temas` e `design/icones/origens`, em SVG, com o `id` da categoria no nome. O marcador de T4 vazio é `design/icones/marcador.svg`
 - **Ícone do app:** `design/icones/app.svg` e `app.png`
 
@@ -16,7 +16,7 @@ Fonte única da verdade sobre o produto. Vale para design (Paper) e para código
 3. Use sempre os códigos (T2, C5, F4) em nomes de artboards, camadas e conversas.
 4. Use conteúdo real de `palavras.json`. Nunca use lorem ipsum nem escreva etimologias.
 5. Se houver a pasta `referencias/`, as imagens servem só para o que está escrito em `referencias/REFERENCIAS.md`. Se uma imagem contrariar esta bíblia, vale a bíblia.
-6. `design/referencia.html` e `design/referencia-escuro.html` mostram a direção visual aprovada (D10 a D17), com todas as telas. Busca e favoritar funcionam nelas. Use-as para conferir aparência e comportamento. Se elas contrariarem esta bíblia, vale a bíblia. O código delas é de estudo: não o porte linha a linha para o Flutter.
+6. `design/referencia.html` e `design/referencia-escuro.html` mostram a direção visual aprovada (D10 a D17), com as telas da estreia; `design/novidades.html` mostra a de D24 a D28. Busca e favoritar funcionam nelas. Use-as para conferir aparência e comportamento. Se elas contrariarem esta bíblia, vale a bíblia. O código delas é de estudo: não o porte linha a linha para o Flutter.
 7. Itens marcados com **[P]** são propostas ainda não confirmadas pelo dono do produto. Valem até que ele diga o contrário (lista na seção 11).
 
 ## 1. O produto
@@ -42,12 +42,17 @@ Login, anúncios, comentários, pontuação, sequência de dias, ranking e qualq
 | F3 | Léxico | Todas as palavras já liberadas |
 | F4 | Favoritos | Guardados só no aparelho |
 | F5 | Busca | Só nas palavras já liberadas |
-| F6 | Compartilhar | Texto simples, pelo menu do sistema |
+| F6 | Compartilhar | Imagem (F14) ou texto simples, pelo menu do sistema |
 | F7 | Notificação diária | Opcional, desligada por padrão. Sai às 8:00, pelo relógio e fuso do celular |
 | F8 | Tema | Claro, escuro ou do sistema |
 | F9 | Explorar por categoria | Por tema e por origem |
+| F10 | Palavras que se ligam | Relacionadas já liberadas abrem T5; a família reúne as palavras de uma raiz |
+| F11 | A palavra se revela | A letra se forma nos sulcos, uma vez por dia, em T2 |
+| F12 | Mapa das origens | As origens em um mapa feito de sulcos |
+| F13 | Abrir ao acaso | Sorteia uma palavra já liberada |
+| F14 | Compartilhar como imagem | Vertical ou quadrada; o texto simples continua |
 
-**Para depois, não desenhar agora:** compartilhar como imagem, filtro comum/literária, widget na tela de bloqueio, palavras novas sem atualizar o app.
+**Para depois, não desenhar agora:** filtro comum/literária, widget na tela de bloqueio, palavras novas sem atualizar o app.
 
 ## 3. Regras de negócio
 
@@ -72,7 +77,7 @@ liberadas   = mínimo(330 + dias, total)
 ### 3.2 Palavras futuras
 
 - Ficam totalmente ocultas: não aparecem em lista, busca, categoria nem contagem.
-- Se uma palavra citada em "Relacionadas" existir no arquivo, ela continua sendo só texto, sem toque.
+- Em "Relacionadas" e em T9, a palavra que já foi liberada abre T5. A que ainda não foi, ou que não existe no arquivo, é só texto, sem nada que as diferencie.
 
 ### 3.3 Categorias
 
@@ -83,6 +88,21 @@ liberadas   = mínimo(330 + dias, total)
 ### 3.4 Busca
 
 Procura em `palavra` e `etimo`. Ignora acentos e maiúsculas. Atualiza a lista enquanto a pessoa digita.
+
+### 3.6 Famílias
+
+- Uma família é uma raiz e as palavras que vêm dela. Fica em `familias`, em `palavras.json`.
+- Só entra parentesco que já esteja escrito na história de uma das palavras. Mesmo étimo escrito não basta: *sal* e *sala* não são parentes.
+- "Ver a família" aparece só nas palavras que têm uma. O app estreia com três raízes, phérein, portus e fatum, e cresce aos poucos.
+
+### 3.7 Revelação da palavra do dia
+
+- Acontece na primeira vez, em cada dia, em que T2 está à vista. O dia fica guardado no aparelho.
+- Com o movimento reduzido, a letra aparece pronta.
+
+### 3.8 Ao acaso
+
+O sorteio inclui todas as palavras liberadas, menos a que está na tela.
 
 ### 3.5 Texto compartilhado
 
@@ -97,7 +117,7 @@ etymon
 
 ## 4. Dados
 
-Raiz de `palavras.json`: `versao`, `idioma`, `temas[]`, `grupos_origem[]`, `palavras[]`. Os nomes visíveis das categorias ficam em `temas` e `grupos_origem`; cada palavra guarda só o `id` da categoria.
+Raiz de `palavras.json`: `versao`, `idioma`, `temas[]`, `grupos_origem[]`, `palavras[]`, `familias[]`. Os nomes visíveis das categorias ficam em `temas` e `grupos_origem`; cada palavra guarda só o `id` da categoria.
 
 | Campo | Uso na tela | Observação |
 |---|---|---|
@@ -116,6 +136,8 @@ Raiz de `palavras.json`: `versao`, `idioma`, `temas[]`, `grupos_origem[]`, `pala
 | `certeza` | Não aparece | Só controle interno do conteúdo |
 | `fonte_etimo` | Não aparece na palavra | Créditos em T6 |
 | `revisado` | Não aparece | Sete estão `false` e precisam ser resolvidas: ver "Em aberto", na seção 11 |
+
+Cada família tem `raiz`, `lingua` ("do grego"), `sentido` (com aspas simples) e `palavras`, na ordem da tela. As que estão no arquivo são escritas como em `palavra`.
 
 ### Temas e quantidade no dia do lançamento
 
@@ -165,10 +187,19 @@ flowchart TD
   T8 --> T5
   T2 -.toque em tema ou origem.-> T8
   T5 -.toque em tema ou origem.-> T8
+  T2 -.relacionada.-> T5
+  T5 -.relacionada.-> T5
+  T2 -.família.-> T9[T9 Família]
+  T5 -.família.-> T9
+  T9 --> T5
+  T7 --> T10[T10 Mapa das origens]
+  T10 --> T5
+  T10 --> T8
+  T3 -.ao acaso.-> T5
 ```
 
 - **Abas (C1), nesta ordem:** Hoje, Léxico, Categorias, Favoritos. Qualquer aba leva a qualquer outra pelo toque em C1. Deslizar para os lados passa à aba vizinha e para nas pontas.
-- **C1 aparece em** T2, T3, T4 e T7. **Não aparece em** T1, T5, T6 e T8, que têm botão de voltar (exceto T1).
+- **C1 aparece em** T2, T3, T4 e T7. **Não aparece em** T1, T5, T6, T8, T9 e T10, que têm botão de voltar (exceto T1).
 - Ao voltar, a lista mantém a posição e a busca.
 
 ## 6. Telas
@@ -185,13 +216,13 @@ flowchart TD
 
 - **Objetivo:** ler a palavra do dia. É a tela mais importante do app.
 - **Conteúdo, em ordem:** campo verde com data, C2, letra inscrita e o começo de C3 (itens 1 a 3); C5 na borda do campo; restante de C3; C1.
-- **Estados:** padrão; favoritada; tema escuro.
+- **Estados:** padrão; revelando (3.7); favoritada; tema escuro.
 - **Rolagem:** palavra, resumo e significado cabem na primeira dobra. O resto rola.
 
 ### T3 Léxico
 
 - **Objetivo:** reencontrar palavras anteriores.
-- **Conteúdo, em ordem:** título "Léxico"; C7; lista de C6 da mais recente para a mais antiga, com a de hoje no topo.
+- **Conteúdo, em ordem:** título "Léxico"; C7 com o botão "Abrir ao acaso" à direita; lista de C6 da mais recente para a mais antiga, com a de hoje no topo.
 - **Estados:** padrão; buscando; sem resultado (C8).
 - **Ação:** toque em C6 abre T5.
 
@@ -207,7 +238,8 @@ flowchart TD
 - **Objetivo:** ler uma palavra que não é a de hoje.
 - **Conteúdo, em ordem:** como T2, com voltar e data no lugar de data e C2.
 - **Diferença para T2:** tem voltar, não tem C2 nem C1.
-- **Estados:** padrão; favoritada.
+- **Estados:** padrão; favoritada; ao acaso.
+- **Ao acaso:** no lugar da data, "Ao acaso"; à esquerda de C5, a cápsula "Outra", que sorteia de novo. Voltar leva a T3.
 
 ### T6 Ajustes
 
@@ -222,17 +254,31 @@ flowchart TD
 ### T7 Categorias
 
 - **Objetivo:** explorar por assunto ou por origem.
-- **Conteúdo, em ordem:** título "Categorias"; grupo "Tema" com C13 em blocos; grupo "Origem" com C13 em linhas, dentro de um campo verde. Tudo em uma única rolagem, na ordem das tabelas da seção 4.
-- **Ação:** toque em C13 abre T8.
+- **Conteúdo, em ordem:** título "Categorias"; grupo "Tema" com C13 em blocos; grupo "Origem", dentro de um campo verde, com "Abrir o mapa", o mapa e C13 em linhas. Tudo em uma única rolagem, na ordem das tabelas da seção 4.
+- **Ação:** toque em C13 abre T8. "Abrir o mapa" e o toque no mapa abrem T10.
 
 ### T8 Palavras da categoria
 
 - **Conteúdo, em ordem:** voltar; nome da categoria; quantidade ("4 palavras"); lista de C6, da mais recente para a mais antiga.
 - **Ação:** toque em C6 abre T5.
 
+### T9 Família
+
+- **Objetivo:** ver que palavras diferentes nasceram da mesma raiz.
+- **Conteúdo, em ordem:** voltar e "Família"; raiz; língua e sentido; os sulcos que descem da raiz e se dividem até cada palavra, com palavra e resumo.
+- **Ação:** toque em uma palavra liberada abre T5. A palavra de onde a pessoa veio leva um interponto, e o toque nela volta.
+
+### T10 Mapa das origens
+
+- **Objetivo:** ver de onde no mundo vêm as palavras.
+- **Conteúdo, em ordem:** voltar e "Categorias"; título "Origens"; mapa; origens com C13 em linhas e a quantidade.
+- **Origem escolhida:** voltar e quantidade; nome da origem; mapa aproximado; as três palavras mais recentes com C14; "Ver as 78 palavras", que abre T8.
+- **Ação:** toque em uma linha, ou na região do mapa, escolhe a origem. Voltar desfaz a escolha; sem escolha, sai da tela.
+- "Lugares e origem incerta" não tem região: o mapa mostra o mundo inteiro.
+
 ## 7. Componentes
 
-São 12. O código C4 foi retirado e não deve ser reutilizado; os outros não mudam de número.
+São 14. O código C4 foi retirado e não deve ser reutilizado; os outros não mudam de número.
 
 | Código | Componente | Partes | Estados | Onde |
 |---|---|---|---|---|
@@ -247,7 +293,9 @@ São 12. O código C4 foi retirado e não deve ser reutilizado; os outros não m
 | C10 | Linha de ajuste | nome, valor ou controle | escolha, chave, link | T6 |
 | C11 | Widget pequeno | palavra, resumo | claro, escuro | tela inicial, T1 |
 | C12 | Widget médio | palavra, classe, resumo, significado | claro, escuro | tela inicial |
-| C13 | Item de categoria | tema: figura, nome, quantidade; origem: ícone, nome | normal, pressionado | T7 |
+| C13 | Item de categoria | tema: figura, nome, quantidade; origem: ícone, nome | normal, pressionado | T7, T10 |
+| C14 | Palavra ligada | palavra, resumo, seta | normal, pressionado | T2, T5, T10 |
+| C15 | Folha de compartilhar | prévia, formato, duas ações | vertical, quadrado | T2, T5 |
 
 ### C3, ordem interna
 
@@ -266,7 +314,7 @@ Detalhes de forma:
 - **Itens 1 a 3**, dentro do campo verde, abaixo da letra inscrita: número em `leitura`, cor `pastel`; palavra em `palavra`, cor `sobreVerde`; classe em `meta`, cor `pastel`
 - **Itens 4 a 9**, sobre `fundo`
 - **Étimo:** estilo `etimo`, cor `verde`, sem rótulo
-- **Relacionadas:** rótulo "Relacionadas" em `meta`; palavras em `leitura`, separadas por interponto
+- **Relacionadas:** rótulo "Relacionadas" em `meta`; as liberadas com C14, uma por linha; as outras em `leitura`, separadas por interponto; "Ver a família de {raiz}" em `verde`, com seta, se houver
 - **Data em T2:** "Sexta-feira, 1º de janeiro", sem o ano
 
 ### Detalhes de forma dos demais componentes
@@ -284,7 +332,10 @@ Detalhes de forma:
 - **C11 e C12:** fundo `campo`. Em C11, letra inscrita no alto, em toda a largura; em C12, no canto superior direito
 - **C13, tema:** bloco de 165 × 212, cantos de 16, em duas colunas com intervalo de 12. O primeiro ocupa a largura toda. Em cima, faixa de caneluras de 140 com a figura; embaixo, nome em EB Garamond 24 / 26 (32 / 36 no primeiro) e quantidade sobrescrita
 - **C13, tons dos blocos no tema claro** (os do escuro estão em 9.4)**:** escuro (`texto`), verde (`campo`) e claro (`pastel`), só para dar ritmo; não identificam a categoria. Na ordem da seção 4: escuro, verde, claro, claro, escuro, verde, claro, claro, verde, escuro, claro. Figura em `pastel` nos blocos escuros e verdes, e em `verde` nos claros
-- **C13, origem:** linha de 56 de altura, ícone de 24 em `pastel`, nome em EB Garamond 26 / 32 em `sobreVerde`, divisória em `pastel` a 24%. Sem quantidade
+- **C13, origem:** linha de 56 de altura, ícone de 24 em `pastel`, nome em EB Garamond 26 / 32 em `sobreVerde`, divisória em `pastel` a 24%. Sem quantidade em T7; em T10, a quantidade fica à direita, em `meta`
+- **C14:** palavra em `item`, resumo em `resumoLista`, seta à direita em `verde`, divisória no fim
+- **C15:** folha como a de C9, com título "Compartilhar"; prévia de 348 de altura (300 no quadrado); escolha "Vertical" ou "Quadrado" em cápsula de 52; "Compartilhar imagem" em cápsula de 52, fundo `texto`; "Só o texto" em `verde`
+- **Abrir ao acaso:** botão redondo de 52, fundo `superficie` e livro aberto em `verde`, a 10 de C7. **Outra:** cápsula de 52 à esquerda, na altura de C5, fundo `pastel` do campo e texto do tema claro. Se não couber ao lado de C5, vira um botão de 48 no alto da página, à direita
 
 ### Detalhes de forma das telas
 
@@ -293,6 +344,8 @@ Detalhes de forma:
 - **T5:** voltar e data na primeira linha do campo verde; o resto é igual a T2
 - **T8, tema:** voltar, faixa de caneluras com a figura do tema, nome e quantidade, tudo no campo verde, que cresce quando o nome ocupa duas linhas
 - **T8, origem:** voltar, ícone da origem em 40 × 40, nome, quantidade e faixa de 24. T8 não tem C1
+- **T9:** fundo `campo` na tela toda. Palavra liberada: feixe de cinco sulcos de 3 px, nome em EB Garamond 34 / 38. As outras: dois fios de 1 px, nome em 24 / 30, em `pastel`. Os sulcos descem em 0,8 segundo ao abrir
+- **T10:** mapa em toda a largura, com 280 de altura (210 em T7) e 111 sulcos que se fecham nas bordas. Terra: barra de 30% do sulco, a 42%. Região com palavras: de 36% a 92% do sulco, conforme a quantidade; escolhida, 78%. O mapa se aproxima em 0,75 segundo. As regiões são aproximadas. Nomes com mais de 18 letras em 40 / 44
 
 ### Textos de C8
 
@@ -310,8 +363,10 @@ Detalhes de forma:
 2. **Dia a dia:** vê o widget → toca → T2 → lê → favorita ou compartilha
 3. **Rever:** T3 → busca ou rola → T5 → volta à mesma posição
 4. **Favoritos:** T4 → T5 → remove, se quiser → volta
-5. **Notificação:** T2 → T6 → liga → permissão do sistema. No dia seguinte, o toque no aviso abre T2
-6. **Explorar:** T7 → T8 → T5 → volta à lista
+5. **Seguir uma palavra:** T5 → relacionada → T5, ou família → T9 → T5
+6. **Notificação:** T2 → T6 → liga → permissão do sistema. No dia seguinte, o toque no aviso abre T2
+7. **Explorar:** T7 → T8 → T5 → volta à lista, ou T7 → T10 → origem → T5
+8. **Ao acaso:** T3 → "Abrir ao acaso" → T5 → "Outra"
 
 **Texto da notificação [P]:** título "{palavra}", corpo "{resumo}".
 
@@ -327,7 +382,7 @@ Uma página de livro clássico, com um campo verde no alto. A inicial da palavra
 
 1. **Numeração romana:** o número de cada palavra, como capítulo de livro. Datas e quantidades continuam em algarismos comuns, para leitura rápida.
 2. **Interponto:** o sinal que separava palavras nas inscrições romanas, aqui em forma de triângulo com a ponta para baixo, de 6 a 7 px. Separa dados na mesma linha ("Por dentro da gente ▾ Latim") e marca a aba ativa. É desenhado, não digitado, e o leitor de tela o ignora.
-3. **Caneluras:** linhas verticais finas, como os sulcos de uma coluna dórica, em toda a largura do campo verde. Aparecem **uma vez por tela, no máximo**: com a letra em T2, T5 e widgets; com figura em T8 de tema e em T4 vazio; como faixa de 24 na base do campo verde nas abas com título, em T6 e em T8 de origem. **Exceção:** em T7, cada bloco de tema também tem as suas.
+3. **Caneluras:** linhas verticais finas, como os sulcos de uma coluna dórica, em toda a largura do campo verde. Aparecem **uma vez por tela, no máximo**: com a letra em T2, T5 e widgets; com figura em T8 de tema e em T4 vazio; como faixa de 24 na base do campo verde nas abas com título, em T6 e em T8 de origem. **Exceção:** em T7, cada bloco de tema e o mapa também têm as suas. Em T9 e T10, elas viram os ramos da família e o mapa.
 
 #### Como desenhar as caneluras
 
@@ -444,13 +499,16 @@ As duas foram testadas com todos os textos de `palavras.json`, inclusive letras 
 
 ### 9.7 Ícones
 
-De linha, traço de 1,5 px, 24 × 24, cantos retos. Um conjunto só em todo o app. **[P]** Hoje: ficha com a inicial do dia (7); Léxico: pilha de folhas; Categorias: lista com marcadores; Favoritos: marcador de página. O marcador de página também é o ícone de favoritar, cheio quando ativo. Ajustes: dois controles deslizantes. Compartilhar: seta curva para a direita. Voltar: seta para a esquerda. Buscar: lupa. Limpar: xis.
+De linha, traço de 1,5 px, 24 × 24, cantos retos. Um conjunto só em todo o app. **[P]** Hoje: ficha com a inicial do dia (7); Léxico: pilha de folhas; Categorias: lista com marcadores; Favoritos: marcador de página. O marcador de página também é o ícone de favoritar, cheio quando ativo. Ajustes: dois controles deslizantes. Compartilhar: seta curva para a direita. Voltar: seta para a esquerda. Buscar: lupa. Ao acaso: livro aberto. Limpar: xis.
 
 ### 9.8 Movimento
 
 - Troca de tela: a padrão do sistema
 - Favoritar: o marcador se preenche em 150 ms
-- Nada se move sozinho. Respeitar a opção de reduzir movimento
+- Revelação (3.7): os sulcos engrossam da esquerda para a direita, em 1,1 segundo. O texto já está pronto para ler
+- Ao rolar T2 e T5, a letra afina junto com o dedo, até virar só sulco em 260 px
+- Ao acaso: três letras passam pelos sulcos e a quarta fica, em 0,9 segundo; o nome aparece no fim
+- Fora isso, nada se move sozinho. Respeitar a opção de reduzir movimento
 
 ### 9.9 Widgets
 
@@ -466,6 +524,10 @@ Seguem o tema do celular, não o de T6. No Android, a área varia com a tela ini
 ### 9.9.1 Ícone do app
 
 O "e" minúsculo de etymon, em EB Garamond, inscrito em 19 sulcos. Fundo `campo` e letra em `pastel`, as cores do tema claro, iguais nos dois temas. O Android também tem a versão de uma cor só, para os ícones temáticos.
+
+### 9.9.2 Imagem compartilhada
+
+PNG de 1080 × 1920 ou 1080 × 1080, com as cores do tema claro nos dois temas: letra inscrita, palavra, resumo e "etymon". Nada além disso.
 
 ### 9.10 Acessibilidade
 
@@ -556,6 +618,11 @@ Pare ao fim de cada etapa e espere a aprovação.
 | D21 | Lançamento em 24 de dezembro de 2026 (3.1) |
 | D22 | Mais destaque para Hoje e para os títulos: palavra que ocupa a largura, ficha de Hoje em C1 e títulos em 76 (7, 9.2 e 9.5) |
 | D23 | 330 palavras novas: 30 por tema já na estreia e mais 365 para um ano de palavras do dia (3.1 e 4) |
+| D24 | Relacionadas com toque e família da raiz, em T9, que cresce aos poucos (3.2 e 3.6) |
+| D25 | A letra se revela uma vez por dia (3.7 e 9.8) |
+| D26 | Mapa das origens, em T10 e em T7 (6 e 7) |
+| D27 | Abrir ao acaso, em T3 (3.8) |
+| D28 | Compartilhar como imagem, com o texto como segunda opção (C15 e 9.9.2) |
 
 ### Propostas a confirmar
 

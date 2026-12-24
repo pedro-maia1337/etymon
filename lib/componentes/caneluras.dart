@@ -1,10 +1,36 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../design/caminho.dart';
 import '../design/desenhos.dart';
 import '../design/tipografia.dart';
+
+/// Como a letra está em um instante, enquanto se forma ou se desfaz.
+class Inscricao {
+  const Inscricao(this.engrossado, {this.letra});
+
+  /// Parte da espessura final em cada ponto da largura, de 0 a 1.
+  final double Function(double x) engrossado;
+
+  /// No lugar da inicial da palavra, se houver.
+  final String? letra;
+
+  /// Os sulcos engrossam da esquerda para a direita, com [t] de 0 a 1.
+  static double revelar(double t, double x) =>
+      Curves.easeOutCubic.transform(((t - x * .5) / .5).clamp(0.0, 1.0));
+
+  /// Passa por [letras], uma de cada vez, e para na última.
+  static Inscricao folhear(double t, List<String> letras) {
+    final i = math.min((t * letras.length).floor(), letras.length - 1);
+    final parte = t * letras.length - i;
+    final cheia = i == letras.length - 1
+        ? math.min(1.0, parte * 1.2)
+        : math.sin(math.pi * parte);
+    return Inscricao((_) => cheia, letra: letras[i]);
+  }
+}
 
 /// Caneluras (seção 9.2 da bíblia): sozinhas, com a letra inscrita ou com uma
 /// figura no lugar da letra.
@@ -23,6 +49,7 @@ class Caneluras extends StatelessWidget {
        alturaLetra = 0,
        areaFigura = Size.zero,
        centroX = null,
+       inscricao = null,
        engrossado = .62,
        opacidadeFio = .55;
 
@@ -35,6 +62,7 @@ class Caneluras extends StatelessWidget {
     required this.alturaLetra,
     required this.cor,
     this.engrossado = .62,
+    this.inscricao,
   }) : figura = null,
        areaFigura = Size.zero,
        centroX = null,
@@ -52,6 +80,7 @@ class Caneluras extends StatelessWidget {
     this.centroX,
   }) : palavra = null,
        alturaLetra = 0,
+       inscricao = null,
        engrossado = .62,
        opacidadeFio = .32;
 
@@ -67,6 +96,13 @@ class Caneluras extends StatelessWidget {
   /// Parte do sulco preenchida pela forma. Em tamanho pequeno, precisa de mais.
   final double engrossado;
   final Color cor;
+
+  /// Muda a letra sem reconstruir a tela. Nulo: a letra está pronta.
+  final ValueListenable<Inscricao>? inscricao;
+
+  /// Desenha fora da árvore de widgets, como na imagem compartilhada.
+  void pintar(Canvas canvas, Size size) =>
+      _CanelurasPainter(this).paint(canvas, size);
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -87,7 +123,7 @@ String inicialInscrita(String palavra) {
 }
 
 class _CanelurasPainter extends CustomPainter {
-  const _CanelurasPainter(this.dados);
+  _CanelurasPainter(this.dados) : super(repaint: dados.inscricao);
 
   final Caneluras dados;
 
@@ -104,12 +140,16 @@ class _CanelurasPainter extends CustomPainter {
     final fio = Paint()
       ..color = dados.cor.withValues(alpha: dados.opacidadeFio)
       ..strokeWidth = 1;
+    final inscricao = dados.inscricao?.value;
     final barras = Path();
     for (var i = 0; i < sulcos; i++) {
       final inicio = borda(i);
       final fim = borda(i + 1);
       final centro = (inicio + fim) / 2;
-      final largura = (fim - inicio) * dados.engrossado;
+      final largura =
+          (fim - inicio) *
+          dados.engrossado *
+          (inscricao?.engrossado(i / sulcos) ?? 1);
       canvas.drawLine(Offset(centro, 0), Offset(centro, size.height), fio);
       barras.addRect(
         Rect.fromLTWH(centro - largura / 2, 0, largura, size.height),
@@ -121,7 +161,7 @@ class _CanelurasPainter extends CustomPainter {
       ..save()
       ..clipPath(barras);
     if (dados.palavra case final palavra?) {
-      _letra(canvas, size, inicialInscrita(palavra));
+      _letra(canvas, size, inscricao?.letra ?? inicialInscrita(palavra));
     } else {
       _figura(canvas, size, lerCaminho(figuras[dados.figura]!));
     }
@@ -175,6 +215,7 @@ class _CanelurasPainter extends CustomPainter {
         a.areaFigura != dados.areaFigura ||
         a.centroX != dados.centroX ||
         a.engrossado != dados.engrossado ||
+        a.inscricao != dados.inscricao ||
         a.cor != dados.cor;
   }
 }
