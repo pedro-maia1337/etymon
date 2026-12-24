@@ -1,0 +1,38 @@
+# Só confere se a versão de iPhone compila. Não assina nem publica nada.
+name: iPhone
+
+on:
+  push:
+    paths:
+      - ios/**
+      - lib/**
+      - assets/**
+      - palavras.json
+      - pubspec.*
+      - .github/workflows/ios.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.8
+          cache: true
+      - run: flutter build ios --release --no-codesign
+      - name: Conferir o widget dentro do app
+        run: |
+          widget=build/ios/iphoneos/Runner.app/PlugIns/EtymonWidget.appex
+          for arquivo in EtymonWidget palavras.json EBGaramond-Regular.ttf EBGaramond-Italic.ttf Commissioner-Regular.ttf; do
+            test -f "$widget/$arquivo"
+          done
