@@ -20,7 +20,7 @@ flutter test
 |---|---|
 | `lib/design` | Cores e estilos de texto |
 | `lib/dados` | Leitura das palavras e regra da palavra do dia |
-| `lib/componentes` | Peças reutilizadas nas telas (C1 a C13) |
-| `lib/telas` | Uma tela por arquivo (T1 a T8) |
+| `lib/componentes` | Peças reutilizadas nas telas (C1 a C15) |
+| `lib/telas` | Uma tela por arquivo (T1 a T10) |
 | `android/app/src/main/kotlin` | Widgets do Android (C11 e C12), em Jetpack Glance |
 | `ios/EtymonWidget` | Widgets do iOS, em WidgetKit |
