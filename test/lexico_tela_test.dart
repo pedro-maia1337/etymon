@@ -70,11 +70,11 @@ void main() {
       ['saudade', 'orangotango', 'fado', 'tangerina'],
     );
     expect(_texto('24 de dezembro'), findsOneWidget);
-    expect(_texto('31 palavras'), findsNothing);
+    expect(_texto('330 palavras'), findsNothing);
 
     _posicao(tester).jumpTo(_posicao(tester).maxScrollExtent);
     await tester.pumpAndSettle();
-    expect(tester.widget<ItemLista>(_itens.last).palavra.id, 1);
+    expect(tester.widget<ItemLista>(_itens.last).palavra.id, 397);
   });
 
   testWidgets('busca enquanto digita, sem acentos nem maiúsculas', (
@@ -87,7 +87,7 @@ void main() {
 
     await _buscar(tester, '   ');
     expect(_itens, findsWidgets);
-    expect(_texto('31 palavras'), findsNothing);
+    expect(_texto('330 palavras'), findsNothing);
   });
 
   testWidgets('sem resultado, inclusive para palavra futura', (tester) async {

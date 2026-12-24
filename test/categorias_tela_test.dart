@@ -40,17 +40,17 @@ void main() {
     expect(
       [for (final b in blocos) (b.categoria.nome, b.quantidade)],
       [
-        ('À mesa', 3),
-        ('Da cabeça aos pés', 2),
-        ('Céu, mar e bicho', 4),
-        ('Coisas de casa', 2),
-        ('Pé na estrada', 2),
-        ('O passar dos dias', 3),
-        ('Por dentro da gente', 4),
-        ('Deuses e assombros', 3),
-        ('Verso e prosa', 2),
-        ('Ideias e descobertas', 3),
-        ('Vida em comum', 3),
+        ('À mesa', 30),
+        ('Da cabeça aos pés', 30),
+        ('Céu, mar e bicho', 30),
+        ('Coisas de casa', 30),
+        ('Pé na estrada', 30),
+        ('O passar dos dias', 30),
+        ('Por dentro da gente', 30),
+        ('Deuses e assombros', 30),
+        ('Verso e prosa', 30),
+        ('Ideias e descobertas', 30),
+        ('Vida em comum', 30),
       ],
     );
     for (final b in blocos) {
@@ -64,9 +64,7 @@ void main() {
     }
   });
 
-  testWidgets('mostra as 7 origens, sem Africanas nem quantidade', (
-    tester,
-  ) async {
+  testWidgets('mostra as 8 origens, sem quantidade', (tester) async {
     await abrirCategorias(tester);
     final textos = tester.widgetList<Text>(
       find.descendant(
@@ -82,10 +80,18 @@ void main() {
         'Árabe',
         'Outras línguas europeias',
         'Indígenas das Américas',
+        'Africanas',
         'Asiáticas e hebraico',
         'Lugares e origem incerta',
       ],
     );
+  });
+
+  testWidgets('origem sem palavra liberada não aparece', (tester) async {
+    final estado = await criarEstado(outroConteudo: semAfricanas());
+    estado.irPara(Aba.categorias);
+    await abrirApp(tester, estado: estado, tamanho: inteira);
+    expect(find.byType(LinhaOrigem), findsNWidgets(7));
     expect(find.text('Africanas'), findsNothing);
   });
 
@@ -115,7 +121,7 @@ void main() {
     final semantica = tester.ensureSemantics();
     await abrirCategorias(tester);
     expect(
-      tester.getSemantics(find.bySemanticsLabel('À mesa, 3 palavras')),
+      tester.getSemantics(find.bySemanticsLabel('À mesa, 30 palavras')),
       isSemantics(isButton: true, hasTapAction: true),
     );
     expect(

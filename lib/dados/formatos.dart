@@ -36,6 +36,8 @@ String quantidadePalavras(int n) => n == 1 ? '1 palavra' : '$n palavras';
 
 String romano(int numero) {
   const valores = {
+    500: 'D',
+    400: 'CD',
     100: 'C',
     90: 'XC',
     50: 'L',

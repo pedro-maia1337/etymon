@@ -2,7 +2,7 @@
 
 Fonte única da verdade sobre o produto. Vale para design (Paper) e para código (Flutter).
 
-- **Versão:** 1.14, de 24 de dezembro de 2026
+- **Versão:** 1.15, de 24 de dezembro de 2026
 - **Nome do app:** etymon, sempre em minúsculas
 - **Conteúdo:** `palavras.json`, na mesma pasta deste arquivo
 - **Referência visual:** `design/referencia.html` (tema claro) e `design/referencia-escuro.html` (tema escuro), para abrir no navegador, cada uma com sua imagem `.png`
@@ -53,20 +53,21 @@ Login, anúncios, comentários, pontuação, sequência de dias, ranking e qualq
 
 ### 3.1 Liberação das palavras
 
-- O arquivo tem 365 palavras, na ordem de publicação. O campo `id` é a posição.
+- O arquivo tem 695 palavras, na ordem de publicação. O campo `id` é a posição.
 - **Lançamento:** 24 de dezembro de 2026.
-- No dia do lançamento já estão liberadas as posições 1 a 31. A 31, **saudade**, é a palavra do dia da estreia.
-- A cada dia, libera-se mais uma.
+- No dia do lançamento já estão liberadas 330 palavras, 30 de cada tema: as posições 1 a 31 e as 299 do fim do arquivo, 397 a 695. A 31, **saudade**, é a palavra do dia da estreia.
+- A cada dia, libera-se mais uma, da posição 32 à 396. São 365 dias de palavras novas, até 24 de dezembro de 2027.
+- A sequência é circular: antes da posição 1 vem a 695. Por isso as do fim do arquivo contam como anteriores à estreia.
 
 ```
 dias        = dias inteiros desde o lançamento, na data local do aparelho
 posicaoHoje = ((30 + dias) mod total) + 1
-liberadas   = mínimo(31 + dias, total)
+liberadas   = mínimo(330 + dias, total)
 ```
 
-- Ao fim das 365, a sequência recomeça do início.
+- A partir de 25 de dezembro de 2027, com todas liberadas, a palavra do dia vem das posições 397 a 695. Depois da 695, a sequência recomeça do início.
 - App e widget usam a mesma conta e os mesmos dados. Nunca podem mostrar palavras diferentes.
-- **[P]** Data exibida nas palavras: a posição 31 tem a data do lançamento, a 30 tem a véspera, e assim por diante.
+- **[P]** Data exibida nas palavras: a posição 31 tem a data do lançamento, a 30 tem a véspera, e assim por diante, até a 397, em 29 de janeiro de 2026.
 
 ### 3.2 Palavras futuras
 
@@ -100,7 +101,7 @@ Raiz de `palavras.json`: `versao`, `idioma`, `temas[]`, `grupos_origem[]`, `pala
 
 | Campo | Uso na tela | Observação |
 |---|---|---|
-| `id` | Número da palavra, em romanos | 1 a 365 |
+| `id` | Número da palavra, em romanos | 1 a 695 |
 | `palavra` | Título | Até 13 letras |
 | `classe` | Linha de metadados | Ex.: substantivo feminino |
 | `registro` | Não aparece | `comum` ou `literario` |
@@ -114,36 +115,36 @@ Raiz de `palavras.json`: `versao`, `idioma`, `temas[]`, `grupos_origem[]`, `pala
 | `relacionadas` | Lista de palavras | Pode estar vazia: ocultar a seção inteira |
 | `certeza` | Não aparece | Só controle interno do conteúdo |
 | `fonte_etimo` | Não aparece na palavra | Créditos em T6 |
-| `revisado` | Não aparece | As seis últimas estão `false` e precisam ser resolvidas antes de saírem |
+| `revisado` | Não aparece | Sete estão `false` e precisam ser resolvidas: ver "Em aberto", na seção 11 |
 
 ### Temas e quantidade no dia do lançamento
 
 | `id` | Nome na tela | Liberadas | Total |
 |---|---|---|---|
-| `mesa` | À mesa | 3 | 48 |
-| `corpo` | Da cabeça aos pés | 2 | 23 |
-| `natureza` | Céu, mar e bicho | 4 | 33 |
-| `casa` | Coisas de casa | 2 | 25 |
-| `viagem` | Pé na estrada | 2 | 18 |
-| `tempo` | O passar dos dias | 3 | 23 |
-| `sentimentos` | Por dentro da gente | 4 | 47 |
-| `mitos` | Deuses e assombros | 3 | 44 |
-| `linguagem` | Verso e prosa | 2 | 43 |
-| `ideias` | Ideias e descobertas | 3 | 25 |
-| `sociedade` | Vida em comum | 3 | 36 |
+| `mesa` | À mesa | 30 | 75 |
+| `corpo` | Da cabeça aos pés | 30 | 55 |
+| `natureza` | Céu, mar e bicho | 30 | 61 |
+| `casa` | Coisas de casa | 30 | 58 |
+| `viagem` | Pé na estrada | 30 | 54 |
+| `tempo` | O passar dos dias | 30 | 57 |
+| `sentimentos` | Por dentro da gente | 30 | 73 |
+| `mitos` | Deuses e assombros | 30 | 71 |
+| `linguagem` | Verso e prosa | 30 | 71 |
+| `ideias` | Ideias e descobertas | 30 | 57 |
+| `sociedade` | Vida em comum | 30 | 63 |
 
 ### Origens e quantidade no dia do lançamento
 
 | `id` | Nome na tela | Liberadas | Total |
 |---|---|---|---|
-| `latim` | Latim | 13 | 162 |
-| `grego` | Grego | 11 | 109 |
-| `arabe` | Árabe | 2 | 29 |
-| `europeias` | Outras línguas europeias | 2 | 28 |
-| `indigenas` | Indígenas das Américas | 1 | 16 |
-| `africanas` | Africanas | 0, oculta | 9 |
-| `asiaticas` | Asiáticas e hebraico | 1 | 6 |
-| `outras` | Lugares e origem incerta | 1 | 6 |
+| `latim` | Latim | 133 | 298 |
+| `grego` | Grego | 78 | 181 |
+| `arabe` | Árabe | 15 | 46 |
+| `europeias` | Outras línguas europeias | 41 | 70 |
+| `indigenas` | Indígenas das Américas | 18 | 34 |
+| `africanas` | Africanas | 15 | 24 |
+| `asiaticas` | Asiáticas e hebraico | 17 | 24 |
+| `outras` | Lugares e origem incerta | 13 | 18 |
 
 ## 5. Mapa de navegação
 
@@ -534,9 +535,9 @@ Pare ao fim de cada etapa e espere a aprovação.
 |---|---|
 | D1 | Quem instala depois vê o Léxico desde o lançamento |
 | D2 | Palavras futuras ficam ocultas |
-| D3 | Ao fim das 365, recomeça do início |
+| D3 | Ao fim das 695, recomeça do início |
 | D4 | 11 temas, com os nomes da seção 4 |
-| D5 | Lançamento com 30 palavras já no Léxico; categorias vazias ocultas |
+| D5 | Lançamento com 30 palavras de cada tema já no Léxico (D23); categorias vazias ocultas |
 | D6 | Ordem atual de `palavras.json`; depois do lançamento, palavras novas entram só no fim |
 | D7 | O app não mostra aviso sobre a certeza da origem. O antigo componente C4 foi removido |
 | D8 | Detalhes de C3 e ícones da Etapa 1 (7 e 9.7). A direção visual foi substituída por D10 |
@@ -554,12 +555,13 @@ Pare ao fim de cada etapa e espere a aprovação.
 | D20 | Ícone do app: "e" inscrito nas caneluras (9.9.1) |
 | D21 | Lançamento em 24 de dezembro de 2026 (3.1) |
 | D22 | Mais destaque para Hoje e para os títulos: palavra que ocupa a largura, ficha de Hoje em C1 e títulos em 76 (7, 9.2 e 9.5) |
+| D23 | 330 palavras novas: 30 por tema já na estreia e mais 365 para um ano de palavras do dia (3.1 e 4) |
 
 ### Propostas a confirmar
 
 | Código | Proposta |
 |---|---|
-| P1 | Datas retroativas para as 30 palavras do lançamento (3.1) |
+| P1 | Datas retroativas para as palavras do lançamento (3.1) |
 | P2 | Texto da notificação: palavra e resumo (8) |
 | P3 | Número da palavra em romanos (9.2) |
 | P4 | Caneluras como único ornamento (9.2) |
@@ -570,3 +572,4 @@ Pare ao fim de cada etapa e espere a aprovação.
 ### Em aberto
 
 - Seis palavras ainda não confirmadas, nas posições 360 a 365: segunda-feira, capivara, desejo, parabéns, peru e maçã
+- A forma exata do étimo de "muamba", já liberada na estreia. A origem no quimbundo está confirmada

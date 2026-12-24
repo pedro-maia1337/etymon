@@ -80,9 +80,9 @@ void main() {
     });
 
     test('recomeça do início depois da última palavra', () {
-      // A posição 365 sai 334 dias depois da estreia.
-      final agenda = agendaDeAvisos(conteudo, DateTime(2026, 12, 24 + 334, 6));
-      expect(id[agenda[0].titulo], 365);
+      // A posição 695 sai 664 dias depois da estreia.
+      final agenda = agendaDeAvisos(conteudo, DateTime(2026, 12, 24 + 664, 6));
+      expect(id[agenda[0].titulo], 695);
       expect(id[agenda[1].titulo], 1);
       expect(id[agenda[2].titulo], 2);
     });

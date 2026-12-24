@@ -88,22 +88,25 @@ void main() {
     expect(_na(find.byType(Interponto)), findsOneWidget);
   });
 
-  testWidgets('a palavra ocupa a largura, em uma linha, entre 64 e 108', (
-    tester,
-  ) async {
-    tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
-    for (final p in conteudo.palavras) {
-      await abrirApp(tester, tela: _pagina(p));
-      final texto = _na(find.text(p.palavra)).first;
-      final area = tester.getRect(texto);
-      final corpo = tester.widget<Text>(texto).style!.fontSize!;
-      expect(area.left, 24);
-      expect(area.right, lessThanOrEqualTo(366), reason: p.palavra);
-      expect(corpo, inInclusiveRange(64, 108), reason: p.palavra);
-      if (corpo < 108) expect(area.right, closeTo(364, 1), reason: p.palavra);
-      expect(_campo(tester).bottom, closeTo(568, .5), reason: p.palavra);
-    }
-  });
+  // Em lotes: cada palavra abre uma tela por cima das anteriores.
+  for (var lote = 0; lote * 50 < conteudo.palavras.length; lote++) {
+    testWidgets('a palavra ocupa a largura, entre 64 e 108: lote $lote', (
+      tester,
+    ) async {
+      tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+      for (final p in conteudo.palavras.skip(lote * 50).take(50)) {
+        await abrirApp(tester, tela: _pagina(p));
+        final texto = _na(find.text(p.palavra)).first;
+        final area = tester.getRect(texto);
+        final corpo = tester.widget<Text>(texto).style!.fontSize!;
+        expect(area.left, 24);
+        expect(area.right, lessThanOrEqualTo(366), reason: p.palavra);
+        expect(corpo, inInclusiveRange(64, 108), reason: p.palavra);
+        if (corpo < 108) expect(area.right, closeTo(364, 1), reason: p.palavra);
+        expect(_campo(tester).bottom, closeTo(568, .5), reason: p.palavra);
+      }
+    });
+  }
 
   testWidgets('C5 sai da borda do campo e para 16 acima da base', (
     tester,
