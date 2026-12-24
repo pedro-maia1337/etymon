@@ -3,7 +3,7 @@
 Fonte única da verdade sobre o produto. Vale para design (Paper) e para código (Flutter).
 
 - **Versão:** 1.17, de 24 de dezembro de 2026
-- **Nome do app:** εtymon, sempre em minúsculas e com o épsilon grego (ε) no lugar do "e". O leitor de tela diz "etymon", e é assim que o nome aparece em identificadores e nomes de arquivo. As referências visuais ainda mostram a grafia antiga
+- **Nome do app:** etymon, sempre em minúsculas. Como desenho, em T1, na imagem compartilhada e no ícone, o "e" vira o épsilon grego: εtymon. Em textos, no nome embaixo do ícone e no leitor de tela, é sempre "etymon". As referências visuais ainda mostram T1 e a imagem com "e"
 - **Conteúdo:** `palavras.json`, na mesma pasta deste arquivo
 - **Referência visual:** `design/referencia.html` (tema claro) e `design/referencia-escuro.html` (tema escuro), para abrir no navegador, cada uma com sua imagem `.png`. As telas de F10 a F14 estão em `design/novidades.html`, nos dois temas
 - **Desenhos das categorias:** `design/icones/temas` e `design/icones/origens`, em SVG, com o `id` da categoria no nome. O marcador de T4 vazio é `design/icones/marcador.svg`
@@ -112,7 +112,7 @@ O sorteio inclui todas as palavras liberadas, menos a que está na tela.
 
 {historia}
 
-εtymon
+etymon
 ```
 
 ## 4. Dados
@@ -354,8 +354,8 @@ Detalhes de forma:
 
 ### Passos de C9
 
-- **Android:** 1. Toque e segure um espaço vazio da tela inicial. 2. Toque em Widgets e procure εtymon. 3. Arraste o widget para a tela.
-- **iOS:** 1. Toque e segure um espaço vazio da tela inicial. 2. Toque em Editar e em Adicionar Widget. 3. Procure εtymon e escolha o tamanho.
+- **Android:** 1. Toque e segure um espaço vazio da tela inicial. 2. Toque em Widgets e procure etymon. 3. Arraste o widget para a tela.
+- **iOS:** 1. Toque e segure um espaço vazio da tela inicial. 2. Toque em Editar e em Adicionar Widget. 3. Procure etymon e escolha o tamanho.
 
 ## 8. Fluxos do usuário
 
@@ -624,7 +624,7 @@ Pare ao fim de cada etapa e espere a aprovação.
 | D26 | Mapa das origens, em T10 e em T7 (6 e 7) |
 | D27 | Abrir ao acaso, em T3 (3.8) |
 | D28 | Compartilhar como imagem, com o texto como segunda opção (C15 e 9.9.2) |
-| D29 | O nome passa a ser "εtymon", com o épsilon grego, também no ícone (9.9.1). Revê D18 e D20 |
+| D29 | O nome é "etymon"; o épsilon grego (εtymon) é só desenho, em T1, na imagem compartilhada e no ícone (9.9.1 e 9.9.2). Revê D20 |
 | D30 | Nenhuma cauda (g, j, p, q, ç) toca o texto de baixo, e a letra inscrita cabe inteira na faixa, com a cauda do Q e do J (9.2 e 9.5) |
 
 ### Propostas a confirmar

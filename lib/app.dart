@@ -7,7 +7,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'design/cores.dart';
 import 'estado/estado_app.dart';
 import 'navegacao.dart';
-import 'nome.dart';
 import 'servicos/widget_inicial.dart';
 import 'telas/boas_vindas_tela.dart';
 import 'telas/casca.dart';
@@ -74,7 +73,7 @@ class _EtymonAppState extends State<EtymonApp> with WidgetsBindingObserver {
       builder: (context) {
         final estado = Escopo.de(context);
         return MaterialApp(
-          title: nomeDoApp,
+          title: 'etymon',
           navigatorKey: navegador,
           debugShowCheckedModeBanner: false,
           locale: const Locale('pt', 'BR'),

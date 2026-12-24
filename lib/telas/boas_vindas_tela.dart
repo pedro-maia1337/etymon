@@ -81,8 +81,8 @@ class _Apresentacao extends StatelessWidget {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            nomeDoApp,
-            semanticsLabel: nomeFalado,
+            nomeDesenhado,
+            semanticsLabel: nomeDoApp,
             style: Tipografia.abertura.copyWith(color: cores.sobreCampo),
           ),
         ),

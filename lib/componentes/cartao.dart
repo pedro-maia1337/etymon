@@ -84,7 +84,7 @@ class CartaoPainter extends CustomPainter {
     );
     _escrever(
       canvas,
-      nomeDoApp,
+      nomeDesenhado,
       Tipografia.leitura.copyWith(
         fontSize: vertical ? 19 : 16,
         color: cores.sobreCampo,
