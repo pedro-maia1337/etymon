@@ -23,6 +23,16 @@ abstract final class Tipografia {
     leadingDistribution: TextLeadingDistribution.even,
   );
 
+  /// Origens de nome mais longo, em T10.
+  static const tituloMenor = TextStyle(
+    fontFamily: garamond,
+    fontSize: 40,
+    height: 44 / 40,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -.015 * 40,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
   /// Nome do app em T1 e números de C9.
   static const abertura = TextStyle(
     fontFamily: garamond,
