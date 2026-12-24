@@ -583,7 +583,9 @@ class AcoesPalavra extends StatelessWidget {
                 toggled: favorita,
                 child: InkWell(
                   onTap: () => estado.alternarFavorita(palavra),
-                  child: Padding(
+                  child: Container(
+                    // Toda a altura da cápsula responde ao toque.
+                    height: 52,
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     child: Row(
                       spacing: 10,
