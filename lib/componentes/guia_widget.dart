@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 
 import '../design/cores.dart';
 import '../design/tipografia.dart';
+import '../nome.dart';
 import 'folha.dart';
 
 const _passosAndroid = [
   'Toque e segure um espaço vazio da tela inicial.',
-  'Toque em Widgets e procure etymon.',
+  'Toque em Widgets e procure $nomeDoApp.',
   'Arraste o widget para a tela.',
 ];
 
 const _passosIos = [
   'Toque e segure um espaço vazio da tela inicial.',
   'Toque em Editar e em Adicionar Widget.',
-  'Procure etymon e escolha o tamanho.',
+  'Procure $nomeDoApp e escolha o tamanho.',
 ];
 
 /// C9 Guia do widget. Termina quando a folha fecha.
@@ -64,6 +65,7 @@ class _Passo extends StatelessWidget {
             Expanded(
               child: Text(
                 texto,
+                semanticsLabel: texto.replaceAll(nomeDoApp, nomeFalado),
                 style: Tipografia.interface.copyWith(color: cores.texto),
               ),
             ),

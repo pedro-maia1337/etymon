@@ -72,6 +72,18 @@ struct Caneluras: View {
   let alturaLetra: CGFloat
   let cor: Color
 
+  /// Acima e abaixo da linha de base, como em `caneluras.dart`.
+  private var alcance: (CGFloat, CGFloat) {
+    switch letra {
+    case "A": return (0.686, 0.005)
+    case "J": return (0.653, 0.2)
+    case "Q": return (0.664, 0.248)
+    case "T": return (0.694, 0.005)
+    case "Z": return (0.676, 0.005)
+    default: return (0.664, 0.023)
+    }
+  }
+
   var body: some View {
     Canvas { tela, tamanho in
       let abertura = 77 * Double.pi / 180
@@ -93,10 +105,15 @@ struct Caneluras: View {
       }
       tela.stroke(fios, with: .color(cor.opacity(0.32)), lineWidth: 1)
       tela.clip(to: barras)
+      // A letra inteira cabe na faixa, com a cauda do Q e do J.
+      let (acima, abaixo) = alcance
+      let corpo = min(alturaLetra / 0.65, tamanho.height / (acima + abaixo))
+      let linha = max(
+        acima * corpo, min((tamanho.height + alturaLetra) / 2, tamanho.height - abaixo * corpo))
       let texto = tela.resolve(
-        Text(letra).font(Fonte.garamond(alturaLetra / 0.65)).foregroundColor(cor))
+        Text(letra).font(Fonte.garamond(corpo)).foregroundColor(cor))
       let medida = texto.measure(in: CGSize(width: 1000, height: 1000))
-      let base = (tamanho.height + alturaLetra) / 2 - texto.firstBaseline(in: medida)
+      let base = linha - texto.firstBaseline(in: medida)
       tela.draw(
         texto, at: CGPoint(x: (tamanho.width - medida.width) / 2, y: base), anchor: .topLeading)
     }

@@ -11,13 +11,13 @@ const _titulo = 'Como adicionar o widget';
 const _passos = {
   TargetPlatform.android: [
     'Toque e segure um espaço vazio da tela inicial.',
-    'Toque em Widgets e procure etymon.',
+    'Toque em Widgets e procure εtymon.',
     'Arraste o widget para a tela.',
   ],
   TargetPlatform.iOS: [
     'Toque e segure um espaço vazio da tela inicial.',
     'Toque em Editar e em Adicionar Widget.',
-    'Procure etymon e escolha o tamanho.',
+    'Procure εtymon e escolha o tamanho.',
   ],
 };
 

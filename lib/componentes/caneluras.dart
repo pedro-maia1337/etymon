@@ -122,6 +122,17 @@ String inicialInscrita(String palavra) {
   return i < 0 ? letra : semAcento[i];
 }
 
+/// Quanto a maiúscula passa da linha de base, para cima e para baixo, em partes
+/// do corpo da EB Garamond. As que não estão aqui cabem no valor comum.
+(double, double) _alcance(String letra) => switch (letra) {
+  'A' => (.686, .005),
+  'J' => (.653, .2),
+  'Q' => (.664, .248),
+  'T' => (.694, .005),
+  'Z' => (.676, .005),
+  _ => (.664, .023),
+};
+
 class _CanelurasPainter extends CustomPainter {
   _CanelurasPainter(this.dados) : super(repaint: dados.inscricao);
 
@@ -169,12 +180,25 @@ class _CanelurasPainter extends CustomPainter {
   }
 
   void _letra(Canvas canvas, Size size, String letra) {
+    // A letra inteira cabe na faixa, com a cauda do Q e do J.
+    final (acima, abaixo) = _alcance(letra);
+    final corpo = math.min(
+      dados.alturaLetra / .65,
+      size.height / (acima + abaixo),
+    );
+    final linha = math.max(
+      acima * corpo,
+      math.min(
+        (size.height + dados.alturaLetra) / 2,
+        size.height - abaixo * corpo,
+      ),
+    );
     final texto = TextPainter(
       text: TextSpan(
         text: letra,
         style: TextStyle(
           fontFamily: Tipografia.garamond,
-          fontSize: dados.alturaLetra / .65,
+          fontSize: corpo,
           color: dados.cor,
         ),
       ),
@@ -182,13 +206,7 @@ class _CanelurasPainter extends CustomPainter {
     )..layout();
     final base = texto.computeDistanceToActualBaseline(TextBaseline.alphabetic);
     texto
-      ..paint(
-        canvas,
-        Offset(
-          (size.width - texto.width) / 2,
-          (size.height + dados.alturaLetra) / 2 - base,
-        ),
-      )
+      ..paint(canvas, Offset((size.width - texto.width) / 2, linha - base))
       ..dispose();
   }
 

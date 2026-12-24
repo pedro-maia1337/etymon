@@ -4,6 +4,9 @@ import 'package:flutter/painting.dart';
 abstract final class Tipografia {
   static const garamond = 'EB Garamond';
 
+  /// Se alguma letra de [texto] desce abaixo da linha de base.
+  static bool temCauda(String texto) => texto.contains(RegExp('[gjpqç]'));
+
   static const titulo = TextStyle(
     fontFamily: garamond,
     fontSize: 76,

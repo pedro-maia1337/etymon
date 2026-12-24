@@ -122,7 +122,7 @@ void main() {
     final p = conteudo.palavras[30];
     expect(
       textoCompartilhado(p),
-      'saudade (substantivo feminino)\n${p.resumo}\n\n${p.historia}\n\netymon',
+      'saudade (substantivo feminino)\n${p.resumo}\n\n${p.historia}\n\nεtymon',
     );
   });
 
