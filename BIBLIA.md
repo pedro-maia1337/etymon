@@ -2,7 +2,7 @@
 
 Fonte única da verdade sobre o produto. Vale para design (Paper) e para código (Flutter).
 
-- **Versão:** 1.12, de 24 de dezembro de 2026
+- **Versão:** 1.13, de 24 de dezembro de 2026
 - **Nome do app:** etymon, sempre em minúsculas
 - **Conteúdo:** `palavras.json`, na mesma pasta deste arquivo
 - **Referência visual:** `design/referencia.html` (tema claro) e `design/referencia-escuro.html` (tema escuro), para abrir no navegador, cada uma com sua imagem `.png`
@@ -54,6 +54,7 @@ Login, anúncios, comentários, pontuação, sequência de dias, ranking e qualq
 ### 3.1 Liberação das palavras
 
 - O arquivo tem 365 palavras, na ordem de publicação. O campo `id` é a posição.
+- **Lançamento:** 24 de dezembro de 2026.
 - No dia do lançamento já estão liberadas as posições 1 a 31. A 31, **saudade**, é a palavra do dia da estreia.
 - A cada dia, libera-se mais uma.
 
@@ -474,7 +475,7 @@ O "e" minúsculo de etymon, em EB Garamond, inscrito em 19 sulcos. Fundo `campo`
 
 **Nome dos artboards:** `T2 Hoje / padrão / claro`.
 
-**Dia simulado:** 1º de janeiro de 2027, sexta-feira, como se fosse o lançamento. Palavra do dia: `id` 31, saudade. Lista do Léxico, de cima para baixo: 31 saudade, 30 orangotango, 29 fado, 28 tangerina, 27 mágoa, 26 dilema, e assim por diante, com um dia a menos em cada uma.
+**Dia simulado:** 1º de janeiro de 2027, sexta-feira, como se fosse o lançamento. Vale só para os desenhos; a data real está na seção 3.1. Palavra do dia: `id` 31, saudade. Lista do Léxico, de cima para baixo: 31 saudade, 30 orangotango, 29 fado, 28 tangerina, 27 mágoa, 26 dilema, e assim por diante, com um dia a menos em cada uma.
 
 **Situação em 24 de dezembro de 2026:** os artboards das etapas 1 a 3 são da direção anterior e precisam ser refeitos conforme D10 a D17. Todas as telas, nos dois temas, já têm desenho nas referências de `design/`.
 
@@ -547,6 +548,7 @@ Pare ao fim de cada etapa e espere a aprovação.
 | D18 | O app se chama "etymon", em minúsculas |
 | D19 | Deslizar para os lados troca de aba (5) |
 | D20 | Ícone do app: "e" inscrito nas caneluras (9.9.1) |
+| D21 | Lançamento em 24 de dezembro de 2026 (3.1) |
 
 ### Propostas a confirmar
 
@@ -562,5 +564,4 @@ Pare ao fim de cada etapa e espere a aprovação.
 
 ### Em aberto
 
-- Data de lançamento
 - Seis palavras ainda não confirmadas, nas posições 360 a 365: segunda-feira, capivara, desejo, parabéns, peru e maçã

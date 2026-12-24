@@ -14,7 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 final conteudo = Conteudo.ler(File('palavras.json').readAsStringSync());
 
 /// Dia simulado da seção 10 da bíblia: a palavra do dia é saudade.
-final estreia = DateTime(2027, 1, 1, 10);
+final estreia = DateTime(2026, 12, 24, 10);
 
 /// Chame em `setUpAll`: sem as fontes do app, as medidas não valem.
 Future<void> carregarFontes() async {

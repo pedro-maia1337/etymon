@@ -44,9 +44,9 @@ void main() {
     await _abrir(tester, 29);
     expect(tester.getSize(find.byType(ItemLista)), const Size(390, 89));
     expect(tester.getTopLeft(find.text('fado')), const Offset(24, 16));
-    expect(tester.getTopRight(find.text('30 de dezembro')).dx, 366);
+    expect(tester.getTopRight(find.text('22 de dezembro')).dx, 366);
     expect(
-      _linhaDeBase(tester, '30 de dezembro'),
+      _linhaDeBase(tester, '22 de dezembro'),
       moreOrLessEquals(_linhaDeBase(tester, 'fado'), epsilon: .1),
     );
   });
@@ -79,7 +79,7 @@ void main() {
     expect(
       tester.getSemantics(find.byType(ItemLista)),
       isSemantics(
-        label: 'fado\n30 de dezembro\n$resumo',
+        label: 'fado\n22 de dezembro\n$resumo',
         isButton: true,
         hasTapAction: true,
       ),

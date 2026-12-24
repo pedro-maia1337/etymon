@@ -15,7 +15,7 @@ struct PalavraDoDia: Decodable {
   }
 
   /// A mesma de lib/dados/calendario.dart; um teste confere.
-  private static let lancamento = DateComponents(year: 2027, month: 1, day: 1)
+  private static let lancamento = DateComponents(year: 2026, month: 12, day: 24)
 
   /// Contas de dias em UTC, para o horário de verão não errar por um.
   private static let utc: Calendar = {

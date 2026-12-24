@@ -22,32 +22,32 @@ void main() {
 
   group('acervo', () {
     test('na estreia e antes dela, saudade e 31 liberadas', () {
-      for (final a in [em(2027, 1, 1), em(2026, 12, 24)]) {
+      for (final a in [em(2026, 12, 24), em(2026, 12, 16)]) {
         expect(a.palavraDoDia.palavra, 'saudade');
         expect(a.liberadas, hasLength(31));
-        expect(dataCurta(a.dataDe(a.palavraDoDia)), '1º de janeiro');
-        expect(dataCurta(a.dataDe(a.liberadas[2])), '30 de dezembro');
+        expect(dataCurta(a.dataDe(a.palavraDoDia)), '24 de dezembro');
+        expect(dataCurta(a.dataDe(a.liberadas[2])), '22 de dezembro');
       }
     });
 
     test('cada dia libera mais uma, e a data das antigas não muda', () {
-      final a = em(2027, 1, 2);
+      final a = em(2026, 12, 25);
       expect(a.palavraDoDia.id, 32);
       expect(a.liberadas, hasLength(32));
-      expect(a.dataDe(conteudo.palavras[30]), DateTime(2027));
+      expect(a.dataDe(conteudo.palavras[30]), DateTime(2026, 12, 24));
     });
 
     test('depois da última, recomeça do início com todas liberadas', () {
-      expect(em(2027, 12, 1).palavraDoDia.id, 365);
-      final a = em(2027, 12, 2);
+      expect(em(2027, 11, 23).palavraDoDia.id, 365);
+      final a = em(2027, 11, 24);
       expect(a.palavraDoDia.id, 1);
       expect(a.liberadas, hasLength(365));
       expect(a.liberadas[1].id, 365);
-      expect(a.dataDe(a.palavraDoDia), DateTime(2027, 12, 2));
+      expect(a.dataDe(a.palavraDoDia), DateTime(2027, 11, 24));
     });
 
     test('quantidades da estreia iguais às da seção 4 da bíblia', () {
-      final a = em(2027, 1, 1);
+      final a = em(2026, 12, 24);
       expect(
         [for (final c in a.temas) a.daCategoria(c).length],
         [3, 2, 4, 2, 2, 3, 4, 3, 2, 3, 3],
@@ -60,7 +60,7 @@ void main() {
     });
 
     test('a busca ignora acentos e maiúsculas e não acha palavras futuras', () {
-      final a = em(2027, 1, 1);
+      final a = em(2026, 12, 24);
       expect(a.buscar(' MAGOA ').single.palavra, 'mágoa');
       expect(a.buscar('solit').first.palavra, 'saudade');
       expect(a.buscar('azeite'), isEmpty);
