@@ -55,7 +55,12 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
     return LayoutBuilder(
       builder: (context, limites) {
         final fixa = limites.maxHeight - base - _alturaAcoes;
-        final inicial = math.min(alturaCampo - _alturaAcoes / 2, fixa);
+        final borda = alturaCampo - _alturaAcoes / 2;
+        // Se a borda do campo passa da dobra, C5 espera por ela, para não
+        // cobrir a palavra.
+        double topo(double rolado) => borda > fixa
+            ? math.max(fixa, borda - rolado)
+            : borda + (fixa - borda) * (rolado / 160).clamp(0.0, 1.0);
         return Stack(
           children: [
             SingleChildScrollView(
@@ -76,15 +81,21 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
                 ],
               ),
             ),
+            // Os ícones da barra de status são claros: o verde fica atrás deles.
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: MediaQuery.paddingOf(context).top,
+              child: ColoredBox(color: Cores.de(context).campo),
+            ),
             // C5 sai da borda do campo e para perto da base, junto com o dedo.
             AnimatedBuilder(
               animation: _rolagem,
               builder: (context, child) {
-                final rolado = _rolagem.hasClients ? _rolagem.offset : 0.0;
-                final parte = (rolado / 160).clamp(0.0, 1.0);
                 return Positioned(
                   right: 24,
-                  top: inicial + (fixa - inicial) * parte,
+                  top: topo(_rolagem.hasClients ? _rolagem.offset : 0),
                   child: child!,
                 );
               },
@@ -197,7 +208,11 @@ class _Corpo extends StatelessWidget {
                 _Separados(
                   itens: [
                     for (final r in palavra.relacionadas)
-                      Text(r, style: leitura),
+                      Text(
+                        r,
+                        style: leitura,
+                        textWidthBasis: TextWidthBasis.longestLine,
+                      ),
                   ],
                 ),
               ],
@@ -225,10 +240,17 @@ class _Separados extends StatelessWidget {
     spacing: 10,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      for (final (i, item) in itens.indexed) ...[
-        if (i > 0) Interponto(cor: Cores.de(context).controle),
-        item,
-      ],
+      // O interponto acompanha o item anterior: nunca começa uma linha.
+      for (final item in itens.take(itens.length - 1))
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 10,
+          children: [
+            Flexible(child: item),
+            Interponto(cor: Cores.de(context).controle),
+          ],
+        ),
+      itens.last,
     ],
   );
 }
@@ -248,7 +270,7 @@ class _LinkCategoria extends StatelessWidget {
       shape: const RoundedRectangleBorder(),
     ),
     onPressed: () => abrirCategoria(context, categoria),
-    child: Text(categoria.nome),
+    child: Text(categoria.nome, textWidthBasis: TextWidthBasis.longestLine),
   );
 }
 
@@ -316,15 +338,23 @@ class AcoesPalavra extends StatelessWidget {
                 ),
               ),
               Container(width: 1, height: 20, color: cores.controle),
-              Tooltip(
-                message: 'Compartilhar',
-                child: InkWell(
-                  onTap: () => compartilhar(palavra),
-                  child: SizedBox(
-                    width: 58,
-                    height: 52,
-                    child: Center(
-                      child: Icone(Icones.compartilhar, cor: cores.sobreVerde),
+              Semantics(
+                button: true,
+                label: 'Compartilhar',
+                child: Tooltip(
+                  message: 'Compartilhar',
+                  excludeFromSemantics: true,
+                  child: InkWell(
+                    onTap: () => compartilhar(palavra),
+                    child: SizedBox(
+                      width: 58,
+                      height: 52,
+                      child: Center(
+                        child: Icone(
+                          Icones.compartilhar,
+                          cor: cores.sobreVerde,
+                        ),
+                      ),
                     ),
                   ),
                 ),
