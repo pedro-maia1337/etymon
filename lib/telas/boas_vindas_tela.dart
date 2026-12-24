@@ -7,6 +7,7 @@ import '../dados/palavra.dart';
 import '../design/cores.dart';
 import '../design/tipografia.dart';
 import '../estado/estado_app.dart';
+import '../servicos/widget_inicial.dart';
 
 /// T1 Boas-vindas.
 class BoasVindasTela extends StatelessWidget {
@@ -45,7 +46,9 @@ class BoasVindasTela extends StatelessWidget {
                       _Acoes(
                         cores: cores,
                         aoAdicionarWidget: () async {
-                          await abrirGuiaWidget(context);
+                          if (!await pedirWidget() && context.mounted) {
+                            await abrirGuiaWidget(context);
+                          }
                           estado.concluirBoasVindas();
                         },
                         aoPular: estado.concluirBoasVindas,

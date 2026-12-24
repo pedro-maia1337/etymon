@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="campo">#2F4D3A</color>
+    <color name="sobre_campo">#E6EDE4</color>
+    <color name="pastel_no_campo">#A9C7AB</color>
 </resources>

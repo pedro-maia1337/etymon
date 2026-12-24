@@ -1,5 +1,7 @@
 plugins {
     id("com.android.application")
+    // Exigido pelo Glance, dos widgets.
+    id("org.jetbrains.kotlin.plugin.compose")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -47,5 +49,8 @@ flutter {
 }
 
 dependencies {
+    implementation("androidx.glance:glance-appwidget:1.2.0")
+    // O Glance traz o 2.7.1, que a otimização do build de release quebra.
+    implementation("androidx.work:work-runtime:2.12.0")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

@@ -4,6 +4,9 @@ import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  /// Avisa o Flutter do toque no widget; ver SceneDelegate.
+  static var canalWidget: FlutterMethodChannel?
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -15,5 +18,8 @@ import UserNotifications
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    AppDelegate.canalWidget = FlutterMethodChannel(
+      name: "etymon/widget",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger())
   }
 }

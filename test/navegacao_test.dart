@@ -1,5 +1,7 @@
 import 'package:etymon/componentes/navegacao_inferior.dart';
 import 'package:etymon/estado/estado_app.dart';
+import 'package:etymon/telas/hoje_tela.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -43,5 +45,51 @@ void main() {
       tester.renderObject<RenderParagraph>(nome).didExceedMaxLines,
       isFalse,
     );
+  });
+
+  testWidgets('deslizar passa à aba vizinha e para nas pontas', (tester) async {
+    final estado = await abrirApp(tester);
+    Future<void> deslizar(double dx) async {
+      await tester.fling(find.byType(PageView), Offset(dx, 0), 1000);
+      await tester.pumpAndSettle();
+    }
+
+    for (final aba in [
+      Aba.lexico,
+      Aba.categorias,
+      Aba.favoritos,
+      Aba.favoritos,
+    ]) {
+      await deslizar(-250);
+      expect(estado.aba, aba);
+    }
+    for (final aba in [Aba.categorias, Aba.lexico, Aba.hoje, Aba.hoje]) {
+      await deslizar(250);
+      expect(estado.aba, aba);
+    }
+    expect(find.byType(HojeTela).hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('ao deslizar, a aba guarda a posição e o teclado fecha', (
+    tester,
+  ) async {
+    final estado = await abrirApp(tester);
+    estado.irPara(Aba.lexico);
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('orangotango'), const Offset(0, -400));
+    await tester.pumpAndSettle();
+    final antes = tester.getTopLeft(find.text('julho'));
+
+    await tester.tap(find.byType(TextField));
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tester.fling(find.byType(PageView), const Offset(-250, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(estado.aba, Aba.categorias);
+    expect(tester.testTextInput.isVisible, isFalse);
+
+    await tester.fling(find.byType(PageView), const Offset(250, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.text('julho')), antes);
   });
 }

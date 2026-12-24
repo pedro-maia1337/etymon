@@ -47,6 +47,17 @@ Future<EstadoApp> criarEstado({
   );
 }
 
+/// Lado nativo dos widgets. Com [aceita] nulo, o pedido do sistema não existe.
+void simularWidget(WidgetTester tester, {bool? aceita}) {
+  const canal = MethodChannel('etymon/widget');
+  final mensageiro = tester.binding.defaultBinaryMessenger;
+  mensageiro.setMockMethodCallHandler(
+    canal,
+    (_) async => aceita ?? (throw MissingPluginException()),
+  );
+  addTearDown(() => mensageiro.setMockMethodCallHandler(canal, null));
+}
+
 /// Abre o app inteiro em [tamanho]. Com [tela], ela é aberta por cima, como
 /// uma rota comum.
 Future<EstadoApp> abrirApp(
@@ -56,7 +67,9 @@ Future<EstadoApp> abrirApp(
   Size tamanho = const Size(390, 844),
   double escalaTexto = 1,
   Brightness brilho = Brightness.light,
+  bool? pedidoWidget,
 }) async {
+  simularWidget(tester, aceita: pedidoWidget);
   tester.view
     ..physicalSize = tamanho
     ..devicePixelRatio = 1;
