@@ -14,7 +14,7 @@ data class PalavraDoDia(
 ) {
     companion object {
         /** A mesma de lib/dados/calendario.dart; um teste confere. */
-        private val lancamento = LocalDate.of(2027, 1, 1)
+        private val lancamento = LocalDate.of(2026, 12, 24)
 
         /** Seção 3.1 da bíblia. Antes do lançamento, vale a palavra da estreia. */
         fun posicao(dia: LocalDate, total: Int): Int {

@@ -69,7 +69,7 @@ void main() {
           .map((i) => i.palavra.palavra),
       ['saudade', 'orangotango', 'fado', 'tangerina'],
     );
-    expect(_texto('1º de janeiro'), findsOneWidget);
+    expect(_texto('24 de dezembro'), findsOneWidget);
     expect(_texto('31 palavras'), findsNothing);
 
     _posicao(tester).jumpTo(_posicao(tester).maxScrollExtent);

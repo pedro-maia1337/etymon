@@ -1,8 +1,7 @@
 import 'dart:math';
 
-/// Data provisória, a mesma do dia simulado na seção 10 da bíblia.
-/// A definitiva ainda está em aberto (seção 11).
-final dataLancamento = DateTime(2027, 1, 1);
+/// Decisão D21 da bíblia. Os widgets nativos repetem esta data.
+final dataLancamento = DateTime(2026, 12, 24);
 
 /// Dias inteiros desde o lançamento, na data local do aparelho. Antes do
 /// lançamento, vale zero. O UTC evita erro de um dia no horário de verão.

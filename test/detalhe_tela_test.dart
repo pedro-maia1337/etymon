@@ -24,7 +24,7 @@ void main() {
     tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
     await abrirApp(tester, tela: DetalheTela(palavra: fado));
     for (final texto in [
-      'Quarta-feira, 30 de dezembro',
+      'Terça-feira, 22 de dezembro',
       'XXIX',
       'fado',
       fado.classe,

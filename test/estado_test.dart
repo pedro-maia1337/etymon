@@ -40,7 +40,7 @@ void main() {
     estado.addListener(() => avisos++);
     estado.atualizarDia();
     expect(avisos, 0);
-    agora = DateTime(2027, 1, 2);
+    agora = DateTime(2026, 12, 25);
     estado.atualizarDia();
     expect(avisos, 1);
     expect(estado.acervo.palavraDoDia.id, 32);

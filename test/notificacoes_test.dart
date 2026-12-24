@@ -55,12 +55,12 @@ void main() {
 
   group('agenda', () {
     test('60 dias seguidos, às 8:00, com a palavra de cada dia', () {
-      final agenda = agendaDeAvisos(conteudo, DateTime(2027, 1, 1, 7, 59));
+      final agenda = agendaDeAvisos(conteudo, DateTime(2026, 12, 24, 7, 59));
       expect(agenda, hasLength(60));
-      expect(agenda.first.quando, DateTime(2027, 1, 1, 8));
+      expect(agenda.first.quando, DateTime(2026, 12, 24, 8));
       expect(agenda.first.titulo, 'saudade');
       expect(agenda.first.corpo, conteudo.palavras[30].resumo);
-      expect(agenda.last.quando, DateTime(2027, 3, 1, 8));
+      expect(agenda.last.quando, DateTime(2027, 2, 21, 8));
       expect(
         [for (final a in agenda) id[a.titulo]],
         [for (var i = 31; i <= 90; i++) i],
@@ -69,28 +69,28 @@ void main() {
 
     test('a partir das 8:00, começa amanhã', () {
       for (final agora in [
-        DateTime(2027, 1, 1, 8),
-        DateTime(2027, 1, 1, 23, 59),
+        DateTime(2026, 12, 24, 8),
+        DateTime(2026, 12, 24, 23, 59),
       ]) {
         final agenda = agendaDeAvisos(conteudo, agora);
         expect(agenda, hasLength(60));
-        expect(agenda.first.quando, DateTime(2027, 1, 2, 8));
+        expect(agenda.first.quando, DateTime(2026, 12, 25, 8));
         expect(id[agenda.first.titulo], 32);
       }
     });
 
     test('recomeça do início depois da última palavra', () {
       // A posição 365 sai 334 dias depois da estreia.
-      final agenda = agendaDeAvisos(conteudo, DateTime(2027, 1, 1 + 334, 6));
+      final agenda = agendaDeAvisos(conteudo, DateTime(2026, 12, 24 + 334, 6));
       expect(id[agenda[0].titulo], 365);
       expect(id[agenda[1].titulo], 1);
       expect(id[agenda[2].titulo], 2);
     });
 
     test('antes do lançamento, repete a palavra da estreia', () {
-      final agenda = agendaDeAvisos(conteudo, DateTime(2026, 12, 30, 6));
+      final agenda = agendaDeAvisos(conteudo, DateTime(2026, 12, 22, 6));
       expect([for (final a in agenda.take(4)) id[a.titulo]], [31, 31, 31, 32]);
-      expect(agenda[2].quando, DateTime(2027, 1, 1, 8));
+      expect(agenda[2].quando, DateTime(2026, 12, 24, 8));
     });
   });
 
@@ -118,7 +118,7 @@ void main() {
         expect(primeiro['title'], conteudo.palavras[31].palavra);
         expect(primeiro['body'], conteudo.palavras[31].resumo);
         expect(primeiro['timeZoneName'], 'America/Sao_Paulo');
-        expect(primeiro['scheduledDateTime'], '2027-01-02T08:00:00');
+        expect(primeiro['scheduledDateTime'], '2026-12-25T08:00:00');
         final detalhes = primeiro['platformSpecifics'] as Map;
         expect(detalhes['scheduleMode'], 'inexactAllowWhileIdle');
         expect(
@@ -135,7 +135,7 @@ void main() {
       final p = celular.programados.first;
       expect(
         DateTime.parse('${p['scheduledDateTime']}Z'),
-        DateTime(2027, 1, 2, 8).toUtc(),
+        DateTime(2026, 12, 25, 8).toUtc(),
       );
     });
 
@@ -143,7 +143,7 @@ void main() {
       await servico.ligar(acervo);
       await servico.reprogramar(acervo);
       expect(celular.programados, hasLength(60));
-      agora = DateTime(2027, 1, 2, 9);
+      agora = DateTime(2026, 12, 25, 9);
       await servico.reprogramar(acervo);
       expect(celular.programados, hasLength(120));
       celular.fuso = 'Europe/Lisbon';
