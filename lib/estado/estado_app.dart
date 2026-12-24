@@ -32,6 +32,7 @@ class EstadoApp extends ChangeNotifier {
   static const _chaveFavoritas = 'favoritas';
   static const _chaveTema = 'tema';
   static const _chaveBoasVindas = 'boasVindasVistas';
+  static const _chaveRevelada = 'reveladaEm';
   static const _chaveNotificacao = 'notificacaoLigada';
 
   final Conteudo conteudo;
@@ -51,6 +52,14 @@ class EstadoApp extends ChangeNotifier {
     _acervo = novo;
     notifyListeners();
   }
+
+  /// Se a palavra de hoje ainda não se revelou em T2 (seção 3.7 da bíblia).
+  bool get faltaRevelar => _prefs.getString(_chaveRevelada) != _dia;
+
+  /// Não avisa ninguém: a animação já está na tela.
+  void marcarRevelada() => _prefs.setString(_chaveRevelada, _dia);
+
+  String get _dia => _acervo.hoje.toIso8601String().substring(0, 10);
 
   // Abas
 

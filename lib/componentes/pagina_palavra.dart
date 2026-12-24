@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../dados/conteudo.dart';
@@ -18,12 +19,20 @@ import 'linha_palavra.dart';
 
 /// O que T2 e T5 têm em comum: campo verde com a letra inscrita, C3 e C5.
 class PaginaPalavra extends StatefulWidget {
-  const PaginaPalavra({super.key, required this.palavra, required this.barra});
+  const PaginaPalavra({
+    super.key,
+    required this.palavra,
+    required this.barra,
+    this.revelar,
+  });
 
   final Palavra palavra;
 
   /// Primeira linha do campo, com 48 de altura ou mais.
   final Widget barra;
+
+  /// De 0 a 1, enquanto a letra se forma. Nulo: ela já está pronta.
+  final Animation<double>? revelar;
 
   @override
   State<PaginaPalavra> createState() => _PaginaPalavraState();
@@ -33,11 +42,21 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
   final _rolagem = ScrollController();
   final _campo = GlobalKey();
   double? _alturaCampo;
+  late _LetraViva _letra = _LetraViva(_rolagem, widget.revelar);
+
+  @override
+  void didUpdateWidget(PaginaPalavra antiga) {
+    super.didUpdateWidget(antiga);
+    if (antiga.revelar == widget.revelar) return;
+    _letra.dispose();
+    _letra = _LetraViva(_rolagem, widget.revelar);
+  }
 
   static const _alturaAcoes = 52.0;
 
   @override
   void dispose() {
+    _letra.dispose();
     _rolagem.dispose();
     super.dispose();
   }
@@ -74,6 +93,7 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
                     child: _CampoPalavra(
                       palavra: widget.palavra,
                       barra: widget.barra,
+                      letra: _letra,
                     ),
                   ),
                   _Corpo(palavra: widget.palavra),
@@ -109,12 +129,46 @@ class _PaginaPalavraState extends State<PaginaPalavra> {
   }
 }
 
+/// A letra inscrita em T2 e T5: forma-se com [revelar] e, ao rolar, afina junto
+/// com o dedo até virar só sulco.
+class _LetraViva extends ChangeNotifier implements ValueListenable<Inscricao> {
+  _LetraViva(this.rolagem, this.revelar) {
+    rolagem.addListener(notifyListeners);
+    revelar?.addListener(notifyListeners);
+  }
+
+  static const _some = 260.0;
+
+  final ScrollController rolagem;
+  final Animation<double>? revelar;
+
+  @override
+  Inscricao get value {
+    final rolado = rolagem.hasClients ? rolagem.offset : 0.0;
+    final resta = 1 - (rolado / _some).clamp(0.0, 1.0);
+    final t = revelar?.value ?? 1;
+    return Inscricao((x) => resta * Inscricao.revelar(t, x));
+  }
+
+  @override
+  void dispose() {
+    rolagem.removeListener(notifyListeners);
+    revelar?.removeListener(notifyListeners);
+    super.dispose();
+  }
+}
+
 /// Itens 1 a 3 de C3, no campo verde.
 class _CampoPalavra extends StatelessWidget {
-  const _CampoPalavra({required this.palavra, required this.barra});
+  const _CampoPalavra({
+    required this.palavra,
+    required this.barra,
+    required this.letra,
+  });
 
   final Palavra palavra;
   final Widget barra;
+  final ValueListenable<Inscricao> letra;
 
   @override
   Widget build(BuildContext context) {
@@ -130,6 +184,7 @@ class _CampoPalavra extends StatelessWidget {
             sulcos: 55,
             altura: 250,
             alturaLetra: 238,
+            inscricao: letra,
             cor: cores.pastelNoCampo,
           ),
           Padding(
