@@ -36,7 +36,10 @@ import androidx.glance.unit.ColorProvider
 import java.time.LocalDate
 
 /** C11 e C12. O tamanho dado pela tela inicial escolhe entre os dois. */
-class WidgetPalavra : GlanceAppWidget() {
+open class WidgetPalavra : GlanceAppWidget() {
+    /** C16: transparente, só com a palavra e o resumo. */
+    protected open val bloqueio = false
+
     override val sizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) = provideContent {
@@ -51,15 +54,20 @@ class WidgetPalavra : GlanceAppWidget() {
         val tamanho = LocalSize.current
         val palavra = remember(hoje) { PalavraDoDia.ler(context, hoje) }
         val desenho = remember(palavra, tamanho) {
-            DesenhoWidget(context, tamanho.width.value, tamanho.height.value).desenhar(palavra)
+            DesenhoWidget(context, tamanho.width.value, tamanho.height.value, bloqueio)
+                .desenhar(palavra)
         }
         val abrir = Intent(context, MainActivity::class.java).setAction(MainActivity.ABRIR_HOJE)
         var base = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .background(ColorProvider(R.color.campo))
             .clickable(actionStartActivity(abrir))
             .semantics { contentDescription = "${palavra.palavra}, ${palavra.resumo}" }
+        if (bloqueio) {
+            Image(ImageProvider(desenho.clara), null, base, ContentScale.FillBounds)
+            return
+        }
+        base = base.background(ColorProvider(R.color.campo))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             base = base.cornerRadius(android.R.dimen.system_app_widget_background_radius)
         }
@@ -85,16 +93,23 @@ class WidgetPalavra : GlanceAppWidget() {
         /** Redesenha os widgets que mostram outro dia. */
         suspend fun atualizar(context: Context) {
             val hoje = LocalDate.now().toEpochDay()
-            for (id in GlanceAppWidgetManager(context).getGlanceIds(WidgetPalavra::class.java)) {
-                updateAppWidgetState(context, id) { it[DIA] = hoje }
-                WidgetPalavra().update(context, id)
+            for (widget in listOf(WidgetPalavra(), WidgetBloqueio())) {
+                for (id in GlanceAppWidgetManager(context).getGlanceIds(widget.javaClass)) {
+                    updateAppWidgetState(context, id) { it[DIA] = hoje }
+                    widget.update(context, id)
+                }
             }
         }
     }
 }
 
+/** C16 */
+class WidgetBloqueio : WidgetPalavra() {
+    override val bloqueio = true
+}
+
 abstract class PalavraReceiver : GlanceAppWidgetReceiver() {
-    override val glanceAppWidget = WidgetPalavra()
+    override val glanceAppWidget: GlanceAppWidget = WidgetPalavra()
 
     override fun onUpdate(
         context: Context,
@@ -111,3 +126,8 @@ class WidgetPequenoReceiver : PalavraReceiver()
 
 /** C12 */
 class WidgetMedioReceiver : PalavraReceiver()
+
+/** C16 */
+class WidgetBloqueioReceiver : PalavraReceiver() {
+    override val glanceAppWidget = WidgetBloqueio()
+}
