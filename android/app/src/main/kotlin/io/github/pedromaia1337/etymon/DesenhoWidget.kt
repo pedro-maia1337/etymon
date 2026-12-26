@@ -14,19 +14,26 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Desenha C11 e C12 (seção 9.9 da bíblia). É um desenho, e não texto do
+ * Desenha C11, C12 e C16 (seção 9.9 da bíblia). É um desenho, e não texto do
  * sistema, porque o widget do Android não aceita as fontes do app.
  *
  * São duas camadas brancas, coloridas depois pelo sistema: assim o tema claro e
- * o escuro se alternam sem redesenhar.
+ * o escuro se alternam sem redesenhar. C16, sem fundo, usa só a clara, sem
+ * colorir, com uma sombra que separa o texto do papel de parede.
  */
-class DesenhoWidget(context: Context, larguraDp: Float, alturaDp: Float) {
+class DesenhoWidget(
+    context: Context,
+    larguraDp: Float,
+    alturaDp: Float,
+    private val bloqueio: Boolean = false,
+) {
     private val densidade = context.resources.displayMetrics.density
-    private val medio = larguraDp >= 250
+    private val medio = bloqueio || larguraDp >= 250
+    private val alturaBase = if (bloqueio) 110f else 158f
 
     /** O desenho cresce ou diminui por igual até caber na área dada. */
     private val escala =
-        min(larguraDp / (if (medio) 338f else 158f), alturaDp / 158f).coerceAtLeast(.6f)
+        min(larguraDp / (if (medio) 338f else 158f), alturaDp / alturaBase).coerceAtLeast(.6f)
     private val largura = larguraDp / escala
     private val altura = alturaDp / escala
 
@@ -34,10 +41,10 @@ class DesenhoWidget(context: Context, larguraDp: Float, alturaDp: Float) {
     val clara = novaCamada(larguraDp, alturaDp)
 
     /** Em `pastelNoCampo`. */
-    val pastel = novaCamada(larguraDp, alturaDp)
+    val pastel by lazy { novaCamada(larguraDp, alturaDp) }
 
     private val naClara = tela(clara)
-    private val noPastel = tela(pastel)
+    private val noPastel by lazy { tela(pastel) }
 
     private val garamond = fonte(context, "EBGaramond-Regular")
     private val italico = fonte(context, "EBGaramond-Italic")
@@ -46,7 +53,12 @@ class DesenhoWidget(context: Context, larguraDp: Float, alturaDp: Float) {
     fun desenhar(p: PalavraDoDia): DesenhoWidget {
         val letra = inicial(p.palavra)
         val util = largura - 2 * MARGEM
-        if (medio) {
+        if (bloqueio) {
+            val (pincel, linhas) = ajustar(p.resumo, italico, 19f, util, 2)
+            val topo = (altura - 54 - linhas.size * 24) / 2
+            linha(naClara, p.palavra, garamond, 44f, 50f, topo, util)
+            linhas.forEachIndexed { i, l -> escrever(naClara, l, pincel, 24f, topo + 54 + i * 24) }
+        } else if (medio) {
             caneluras(letra, x = largura - 112, larg = 112f, alt = 76f, sulcos = 27, alturaLetra = 54f)
             // Sobra de altura: metade acima do texto.
             val topo = 16 + (altura - 158) / 2
@@ -122,6 +134,7 @@ class DesenhoWidget(context: Context, larguraDp: Float, alturaDp: Float) {
             color = Color.WHITE
             typeface = fonte
             textSize = tamanho
+            if (bloqueio) setShadowLayer(4f, 0f, 1f, SOMBRA)
         }
 
     /** Uma linha, que diminui se não couber. */
@@ -150,6 +163,18 @@ class DesenhoWidget(context: Context, larguraDp: Float, alturaDp: Float) {
         cabe: Float,
         maximo: Int,
     ) {
+        val (pincel, linhas) = ajustar(texto, fonte, tamanho, cabe, maximo)
+        linhas.forEachIndexed { i, l -> escrever(em, l, pincel, alturaLinha, topo + i * alturaLinha) }
+    }
+
+    /** Quebra em até [maximo] linhas. */
+    private fun ajustar(
+        texto: String,
+        fonte: Typeface,
+        tamanho: Float,
+        cabe: Float,
+        maximo: Int,
+    ): Pair<Paint, List<String>> {
         val pincel = pincel(fonte, tamanho)
         var linhas = quebrar(texto, pincel, cabe)
         // Diminui um pouco antes de cortar.
@@ -160,7 +185,7 @@ class DesenhoWidget(context: Context, larguraDp: Float, alturaDp: Float) {
         if (linhas.size > maximo) {
             linhas = linhas.take(maximo - 1) + "${linhas[maximo - 1]}…"
         }
-        linhas.forEachIndexed { i, l -> escrever(em, l, pincel, alturaLinha, topo + i * alturaLinha) }
+        return pincel to linhas
     }
 
     private fun quebrar(texto: String, pincel: Paint, cabe: Float): List<String> {
@@ -183,6 +208,9 @@ class DesenhoWidget(context: Context, larguraDp: Float, alturaDp: Float) {
 
     private companion object {
         const val MARGEM = 16f
+
+        /** Preto a 50%. */
+        const val SOMBRA = 0x80000000.toInt()
 
         /** Acima e abaixo da linha de base, como em `caneluras.dart`. */
         fun alcance(letra: String): Pair<Float, Float> = when (letra) {

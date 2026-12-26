@@ -11,7 +11,7 @@ A proposta é simples: abrir o celular e, em menos de um minuto, aprender de ond
 ## O que ele faz
 
 - **Palavra do dia:** uma palavra por dia, a mesma para todos, com significado, origem e história.
-- **Widgets:** a palavra do dia direto na tela inicial do celular.
+- **Widgets:** a palavra do dia direto na tela inicial e na tela de bloqueio do celular.
 - **Léxico:** todas as palavras já publicadas, com busca e a opção de abrir uma ao acaso.
 - **Categorias:** palavras reunidas por tema e por origem, com um mapa das origens.
 - **Famílias:** palavras que vêm de uma mesma raiz, lado a lado.

@@ -196,16 +196,47 @@ struct WidgetMedio: View {
   }
 }
 
+/// C16, na tela de bloqueio. Sem fundo e sem cor própria: o sistema dá o tom
+/// que se lê sobre o papel de parede.
+struct WidgetBloqueio: View {
+  let palavra: PalavraDoDia
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      Text(palavra.palavra)
+        .font(Fonte.garamond(26))
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        .frame(height: 30)
+      Text(palavra.resumo)
+        .font(Fonte.italico(14))
+        .lineLimit(2)
+        .minimumScaleFactor(0.8)
+    }
+    .foregroundColor(.primary)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+  }
+}
+
 struct ConteudoWidget: View {
   @Environment(\.colorScheme) private var esquema
   @Environment(\.widgetFamily) private var familia
   let entrada: Entrada
 
+  private var naTelaDeBloqueio: Bool {
+    if #available(iOSApplicationExtension 16.0, *) {
+      return familia == .accessoryRectangular
+    }
+    return false
+  }
+
   var body: some View {
     let cores = Cores.de(esquema)
     Group {
       if let palavra = entrada.palavra {
-        if familia == .systemMedium {
+        if naTelaDeBloqueio {
+          WidgetBloqueio(palavra: palavra)
+        } else if familia == .systemMedium {
           WidgetMedio(palavra: palavra, cores: cores)
         } else {
           WidgetPequeno(palavra: palavra, cores: cores)
@@ -215,7 +246,7 @@ struct ConteudoWidget: View {
       }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-    .fundo(cores.campo)
+    .fundo(naTelaDeBloqueio ? .clear : cores.campo)
     .accessibilityElement(children: .combine)
     .widgetURL(URL(string: "etymon://hoje"))
   }
@@ -235,12 +266,20 @@ extension View {
 
 @main
 struct EtymonWidget: Widget {
+  /// A tela de bloqueio aceita widgets a partir do iOS 16.
+  private var tamanhos: [WidgetFamily] {
+    if #available(iOSApplicationExtension 16.0, *) {
+      return [.systemSmall, .systemMedium, .accessoryRectangular]
+    }
+    return [.systemSmall, .systemMedium]
+  }
+
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "PalavraDoDia", provider: Provedor()) {
       ConteudoWidget(entrada: $0)
     }
     .configurationDisplayName("Palavra do dia")
-    .supportedFamilies([.systemSmall, .systemMedium])
+    .supportedFamilies(tamanhos)
     .contentMarginsDisabled()
   }
 }

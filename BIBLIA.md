@@ -21,7 +21,7 @@ Fonte única da verdade sobre o produto. Vale para design (Paper) e para código
 
 ## 1. O produto
 
-Um app de celular que mostra, a cada dia, a etimologia de uma palavra da língua portuguesa, dentro do app e em um widget na tela inicial.
+Um app de celular que mostra, a cada dia, a etimologia de uma palavra da língua portuguesa, dentro do app e em widgets na tela inicial e na tela de bloqueio.
 
 - **Para quem:** falantes de português do Brasil que gostam de palavras, livros e história.
 - **Promessa:** abrir o celular e aprender de onde vem uma palavra, em menos de um minuto.
@@ -51,8 +51,9 @@ Login, anúncios, comentários, pontuação, sequência de dias, ranking e qualq
 | F12 | Mapa das origens | As origens em um mapa feito de sulcos |
 | F13 | Abrir ao acaso | Sorteia uma palavra já liberada |
 | F14 | Compartilhar como imagem | Vertical ou quadrada; o texto simples continua |
+| F15 | Widget na tela de bloqueio | Transparente, só com palavra e resumo. Troca como F2 |
 
-**Para depois, não desenhar agora:** filtro comum/literária, widget na tela de bloqueio, palavras novas sem atualizar o app.
+**Para depois, não desenhar agora:** filtro comum/literária, palavras novas sem atualizar o app.
 
 ## 3. Regras de negócio
 
@@ -296,6 +297,7 @@ São 14. O código C4 foi retirado e não deve ser reutilizado; os outros não m
 | C13 | Item de categoria | tema: figura, nome, quantidade; origem: ícone, nome | normal, pressionado | T7, T10 |
 | C14 | Palavra ligada | palavra, resumo, seta | normal, pressionado | T2, T5, T10 |
 | C15 | Folha de compartilhar | prévia, formato, duas ações | vertical, quadrado | T2, T5 |
+| C16 | Widget da tela de bloqueio | palavra, resumo | iOS, Android | tela de bloqueio |
 
 ### C3, ordem interna
 
@@ -522,6 +524,18 @@ Fundo `campo`, palavra em `sobreVerde`, resumo de C11 e classe em `pastel`. Em C
 
 Seguem o tema do celular, não o de T6. No Android, a área varia com a tela inicial: o desenho cresce por igual, e em C11 a sobra de altura vai para a faixa da letra. No seletor do Android, chamam-se "Widget pequeno" e "Widget médio"; no iOS, "Palavra do dia".
 
+#### C16, na tela de bloqueio
+
+| | Área de desenho | Margem | Palavra | Resumo |
+|---|---|---|---|---|
+| iOS, retangular | a que o sistema der, perto de 160 × 72 | 0 | 26 / 30 | itálico 14 / 17, até 2 linhas |
+| Android | 338 × 110, cresce por igual | 16 | 44 / 50 | itálico 19 / 24, até 2 linhas |
+
+Sem fundo, sem letra inscrita, sem caneluras e sem classe: só texto, alinhado à esquerda e centralizado na altura. O toque abre T2.
+
+- **iOS:** a partir do iOS 16. A cor é do sistema, que ajusta o tom ao papel de parede.
+- **Android:** texto branco com sombra leve, igual nos dois temas. Só aparece nos celulares que aceitam widgets na tela de bloqueio. No seletor, chama-se "Tela de bloqueio".
+
 ### 9.9.1 Ícone do app
 
 O "ε" de εtymon, em EB Garamond, inscrito em 19 sulcos. Fundo `campo` e letra em `pastel`, as cores do tema claro, iguais nos dois temas. O Android também tem a versão de uma cor só, para os ícones temáticos.
@@ -626,6 +640,7 @@ Pare ao fim de cada etapa e espere a aprovação.
 | D28 | Compartilhar como imagem, com o texto como segunda opção (C15 e 9.9.2) |
 | D29 | O nome é "etymon"; o épsilon grego (εtymon) é só desenho, em T1, na imagem compartilhada e no ícone (9.9.1 e 9.9.2). Revê D20 |
 | D30 | Nenhuma cauda (g, j, p, q, ç) toca o texto de baixo, e a letra inscrita cabe inteira na faixa, com a cauda do Q e do J (9.2 e 9.5) |
+| D31 | Widget transparente na tela de bloqueio, só com palavra e resumo (F15, C16 e 9.9) |
 
 ### Propostas a confirmar
 

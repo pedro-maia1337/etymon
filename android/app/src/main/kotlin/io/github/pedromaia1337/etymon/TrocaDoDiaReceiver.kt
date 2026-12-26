@@ -53,8 +53,11 @@ class TrocaDoDiaReceiver : BroadcastReceiver() {
 
         fun temWidget(context: Context): Boolean {
             val gerente = AppWidgetManager.getInstance(context) ?: return false
-            return listOf(WidgetPequenoReceiver::class.java, WidgetMedioReceiver::class.java)
-                .any { gerente.getAppWidgetIds(ComponentName(context, it)).isNotEmpty() }
+            return listOf(
+                WidgetPequenoReceiver::class.java,
+                WidgetMedioReceiver::class.java,
+                WidgetBloqueioReceiver::class.java,
+            ).any { gerente.getAppWidgetIds(ComponentName(context, it)).isNotEmpty() }
         }
     }
 }

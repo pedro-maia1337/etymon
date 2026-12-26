@@ -2,4 +2,5 @@
 <resources>
     <string name="widget_pequeno">Widget pequeno</string>
     <string name="widget_medio">Widget médio</string>
+    <string name="widget_bloqueio">Tela de bloqueio</string>
 </resources>
